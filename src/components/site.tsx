@@ -9,8 +9,9 @@ export const SERVICES = [
   { label: "Website Dev", sub: "A branded website from $1,000", href: "/websites" },
 ];
 
-// Resources moved from the top nav to the footer; Projects added (Brittany, 2026-11-23).
-const NAV_LINKS: { label: string; href: string }[] = [{ label: "Projects", href: "/projects" }];
+// Resources moved from the top nav to the footer; Projects added (Brittany, 2026-11-23), then taken off the menu
+// (Brittany, 2026-12-04; the /projects page itself stays up).
+const NAV_LINKS: { label: string; href: string }[] = [];
 
 export function Wordmark({ small = false }: { small?: boolean }) {
   return (

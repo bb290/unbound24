@@ -16,6 +16,7 @@ export async function POST(request: Request) {
   const email = String(body.email ?? "").trim().slice(0, 200);
   const business = String(body.business ?? "").trim().slice(0, 120);
   const guide = String(body.guide ?? "").slice(0, 20000);
+  const found = String(body.found ?? "").trim().slice(0, 140); // "How'd you find us?" (optional, Brittany 2026-12-05)
   // Optional photos, already in Notion's file storage (see ./photo). Only well-formed ids, at most 10.
   const photoIds = (Array.isArray(body.photoIds) ? body.photoIds : [])
     .map((x: unknown) => String(x))
@@ -58,7 +59,7 @@ export async function POST(request: Request) {
     : [];
   // Notion takes 100 blocks per create call: the note, the guide, then the photos.
   const children = [
-    para(`${new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" })}: sent their brand guide from unbound24.com${business ? ` (${business})` : ""}. Wants the free website mock up, review strategy, social media plan and SEO/AEO plan.${photoNote}`),
+    para(`${new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" })}: sent their brand guide from unbound24.com${business ? ` (${business})` : ""}. Wants the free website mock up, review strategy, social media plan and SEO/AEO plan.${photoNote} Found us: ${found || "not answered"}.`),
     ...blocks.slice(0, 99 - photoBlocks.length),
     ...photoBlocks,
   ];
@@ -88,6 +89,6 @@ export async function POST(request: Request) {
   }
   const page = await response.json().catch(() => ({}));
   const due = new Date(Date.now() + 3 * 864e5).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "America/Chicago" });
-  await sendLeadAlert({ name, email, business, guide, notionUrl: page?.url, due, photos: photoIds.length });
+  await sendLeadAlert({ name, email, business, guide, notionUrl: page?.url, due, photos: photoIds.length, found });
   return Response.json({ ok: true });
 }

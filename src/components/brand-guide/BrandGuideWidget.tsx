@@ -231,7 +231,18 @@ export function BrandGuideWidget({ variant = "home", introless = false }: { vari
           </div>
           {stage === "done" && (
             <>
-              {status?.leads && <MockUp business={business} guide={guide} cta={variant === "websites"} />}
+              {/* Home: the guide stays a freebie and its next step is the Local + Loud application (Brittany, 2026-12-03).
+                  /websites keeps the mock-up request. */}
+              {variant === "home" ? (
+                <div className="rounded-[20px] border-2 border-ink bg-[#FFFDF8] text-ink p-5 sm:p-6 flex flex-col gap-3">
+                  <span className="label">Next step</span>
+                  <p className="font-display font-extrabold text-[24px] leading-tight">Local + Loud: a custom online marketing system</p>
+                  <p className="text-[17px] leading-relaxed">Basically, we&apos;re going to build your system together.</p>
+                  <a href="/local-loud#apply" className="btn btn-cta self-start">Apply</a>
+                </div>
+              ) : (
+                status?.leads && <MockUp business={business} guide={guide} found={typeof answers.found === "string" ? answers.found : ""} cta />
+              )}
               <div className="flex flex-wrap gap-3">
                 <button type="button" onClick={pdfFile} disabled={pdfBusy} className="btn btn-secondary bg-ink! text-[#FFFDF8]!">{pdfBusy ? "Building PDF..." : "Download PDF"}</button>
                 <button type="button" onClick={mdFile} className="btn btn-secondary">Download .md</button>
@@ -281,6 +292,24 @@ function FieldInput({ field: f, value, onChange }: { field: Field; value: string
           {f.options.map((o) => <Chip key={o} on={value === o} onClick={() => onChange(value === o ? "" : o)}>{o}</Chip>)}
         </div>
       </fieldset>
+    );
+  }
+  if (f.kind === "select") {
+    const v = typeof value === "string" ? value : "";
+    const isOther = f.other && (v === "Other" || v.startsWith("Other: "));
+    const picked = isOther ? "Other" : v;
+    const otherText = isOther ? v.replace(/^Other:?\s?/, "") : "";
+    return (
+      <div className="flex flex-col gap-2">
+        {label}
+        <select id={id} value={picked} onChange={(e) => onChange(e.target.value)} className={`${inputCls} h-12 appearance-auto`}>
+          <option value="">Pick one</option>
+          {f.options.map((o) => <option key={o} value={o}>{o}</option>)}
+        </select>
+        {isOther && (
+          <input aria-label="Where did you find us?" value={otherText} onChange={(e) => onChange(e.target.value ? `Other: ${e.target.value}` : "Other")} placeholder="Tell us where" maxLength={120} className={`${inputCls} h-12`} />
+        )}
+      </div>
     );
   }
   if (f.kind === "chips") return <ChipsInput field={f} value={Array.isArray(value) ? value : []} onChange={onChange} />;
@@ -377,7 +406,7 @@ type Photo = { file: File; url: string };
 // What a mock-up lead gets back (Brittany, 2026-11-17).
 const MOCKUP_GETS = ["Website mock up", "Review Strategy", "Social Media Plan", "SEO/AEO Plan"];
 
-function MockUp({ business, guide, cta = false }: { business: string; guide: string; cta?: boolean }) {
+function MockUp({ business, guide, found = "", cta = false }: { business: string; guide: string; found?: string; cta?: boolean }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [photos, setPhotos] = useState<Photo[]>([]);
@@ -424,7 +453,7 @@ function MockUp({ business, guide, cta = false }: { business: string; guide: str
         else failed++;
       }
       setProgress("Submitting...");
-      const res = await fetch("/api/brand-guide/submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, email, business, guide, photoIds }) });
+      const res = await fetch("/api/brand-guide/submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, email, business, guide, photoIds, found }) });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(res.status === 400 && body.error ? body.error : "That didn't go through. Try again in a minute.");
       setMissed(failed);

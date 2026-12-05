@@ -31,8 +31,8 @@ export function FocusOrBreak() {
   return (
     <>
       <div className="grid gap-6 sm:grid-cols-2">
-        <CardButton fill="bg-teal" title="Get sh*t done" onClick={() => show("work")} />
-        <CardButton fill="bg-lilac" title="Take a break" onClick={() => show("break")} />
+        <CardButton fill="bg-teal" title="Get sh*t done" sub="Interval timer" onClick={() => show("work")} />
+        <CardButton fill="bg-lilac" title="Take a break" sub="Time waster" onClick={() => show("break")} />
       </div>
 
       {timerMounted && createPortal(
@@ -51,7 +51,7 @@ export function FocusOrBreak() {
   );
 }
 
-function CardButton({ fill, title, onClick }: { fill: string; title: string; onClick: () => void }) {
+function CardButton({ fill, title, sub, onClick }: { fill: string; title: string; sub: string; onClick: () => void }) {
   return (
     <button
       type="button"
@@ -59,6 +59,7 @@ function CardButton({ fill, title, onClick }: { fill: string; title: string; onC
       className={`lift sticker rounded-[28px] ${fill} text-ink text-center px-7 py-9 sm:px-9 sm:py-12 flex flex-col items-center justify-center min-h-[180px] sm:min-h-[240px]`}
     >
       <span className="font-display font-extrabold text-[40px] leading-[0.95] tracking-[-0.02em] sm:text-[56px]">{title}</span>
+      <span className="mt-4 label rounded-full bg-[#FFFDF8] text-ink px-3 py-[7px]">{sub}</span>
     </button>
   );
 }

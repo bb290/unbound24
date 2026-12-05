@@ -88,12 +88,10 @@ export function ChaosSpinner({ ctaHref }: { ctaHref: string }) {
       <div className="flex flex-col gap-5 min-w-0 lg:col-start-1 lg:row-start-1 lg:self-end">
         <span className="label self-start rounded-full bg-lilac px-3 py-[7px] text-ink">Try it</span>
         <h2 className="font-display font-extrabold text-[38px] leading-none tracking-[-0.02em] sm:text-[56px]">
-          Are you running your business{" "}
-          <span className="torn bg-lilac">like this?</span>
+          {/* Heading changed and subheader removed (Brittany, 2026-12-04). */}
+          Is this your{" "}
+          <span className="torn bg-lilac">marketing strategy?</span>
         </h2>
-        <p className="text-lg leading-relaxed max-w-[44ch]">
-          Spin the wheel. Do whatever it says. Repeat until the business runs itself.
-        </p>
       </div>
 
       <div className="flex justify-center items-center min-w-0 overflow-x-clip lg:col-start-2 lg:row-start-1 lg:row-span-2">

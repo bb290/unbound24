@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 // work"). Left loop: the work the business already does creates content (do the job, capture it, close it out for a
 // review). Right loop: that content creates work (repurpose it, get found, qualify and book). Monthly website updates
 // feed the right loop from outside. An orange dot rides the line; with reduced motion it stays put.
-// Phones get the same story as two stacked cards. The "Exponential Growth" graph sits under it.
+// Phones get the same figure 8, stood up (2026-12-03). The "Exponential Growth" graph sits under it.
 
 const WORK = [
   { n: 1, title: "Do the job", body: "Great service, start to finish. Every job is a commercial." },
@@ -49,6 +49,39 @@ const CHEVRONS = [5, 7, 9, 11, 13, 15, 17, 19].map((k) => {
 const UPDATE_TARGET = pt(15 * PI / 8);
 const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(2)}%`;
 
+// Phones (Brittany, 2026-12-03: "it's the coolest component, make it work on mobile"): the same figure 8, stood up.
+// Top loop = work creates content (1 right, 2 top, 3 left), bottom loop = content creates work (4 right, 5 bottom,
+// 6 left). Labels sit outside the loop beside each stop; the dot rides the same path.
+const MW = 360, MH = 880, MCX = 180, MCY = 440, MA = 340, MS = 0.647;
+const mpt = (t: number): [number, number] => {
+  const d = 1 + Math.sin(t) ** 2;
+  return [MCX - (MS * MA * Math.sin(t) * Math.cos(t)) / d, MCY + (MA * Math.cos(t)) / d];
+};
+const M_PATH = (() => {
+  const N = 200, out: string[] = [];
+  for (let i = 0; i <= N; i++) {
+    const [x, y] = mpt(PI / 2 + (i / N) * 2 * PI);
+    out.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+  }
+  return "M" + out.join(" L");
+})();
+const M_NODES = NODE_T.map(mpt);
+const M_CHEVRONS = [5, 7, 9, 11, 13, 15, 17, 19].map((k) => {
+  const t = (k * PI) / 8;
+  const [x, y] = mpt(t), [x2, y2] = mpt(t + 0.002);
+  return { x, y, a: (Math.atan2(y2 - y, x2 - x) * 180) / PI };
+});
+const M_UPDATE = mpt(15 * PI / 8);
+// right, above, left, right, below, left
+const M_LABEL: { dx: number; dy: number; tx: string; w: number; align: string }[] = [
+  { dx: 25, dy: 0, tx: "translate(0,-50%)", w: 82, align: "text-left" },
+  { dx: 0, dy: -28, tx: "translate(-50%,-100%)", w: 240, align: "text-center" },
+  { dx: -25, dy: 0, tx: "translate(-100%,-50%)", w: 82, align: "text-right" },
+  { dx: 25, dy: -14, tx: "translate(0,-50%)", w: 82, align: "text-left" },
+  { dx: 0, dy: 28, tx: "translate(-50%,0)", w: 200, align: "text-center" },
+  { dx: -25, dy: 0, tx: "translate(-100%,-50%)", w: 82, align: "text-right" },
+];
+
 // Where each stop's label sits around its circle: above, left, below (left loop); above, right, below (right loop).
 const LABEL: { dx: number; dy: number; tx: string; w: string; align: string }[] = [
   { dx: 0, dy: -44, tx: "translate(-50%,-100%)", w: "21%", align: "text-center" },
@@ -58,15 +91,6 @@ const LABEL: { dx: number; dy: number; tx: string; w: string; align: string }[] 
   { dx: 44, dy: 0, tx: "translate(0,-50%)", w: "15%", align: "text-left" },
   { dx: 0, dy: 44, tx: "translate(-50%,0)", w: "21%", align: "text-center" },
 ];
-
-function Stop({ n, title, body, fill }: { n: number; title: string; body: string; fill: string }) {
-  return (
-    <li className="flex gap-3 items-start">
-      <span className="grid place-items-center shrink-0 w-9 h-9 rounded-full border-2 border-ink font-display font-extrabold text-ink" style={{ background: fill }}>{n}</span>
-      <span><span className="block font-display font-extrabold text-[18px] leading-tight">{title}</span><span className="block text-[15px] leading-snug text-muted mt-0.5">{body}</span></span>
-    </li>
-  );
-}
 
 // Growth chart: x = time, y = happy customers; slow start, then exponential. Illustrative only, so no numbers on the
 // axes. Each line has its own dash so color isn't the only cue (colors: --line-1..3 in globals.css, validated).
@@ -93,7 +117,7 @@ const curve = (k: number, amp: number, wob = 0) => {
   return "M" + pts.join(" L");
 };
 
-export function LoudFlywheel() {
+export function LoudFlywheel({ growth = true }: { growth?: boolean } = {}) {
   const [still, setStill] = useState(false);
   const [frame, setFrame] = useState(0);
   useEffect(() => {
@@ -155,22 +179,49 @@ export function LoudFlywheel() {
         </div>
       </div>
 
-      {/* Phones: the same story, stacked */}
-      <div className="md:hidden flex flex-col items-stretch gap-3">
-        <div className="sticker rounded-[20px] bg-surface p-5">
-          <p className="font-display font-extrabold text-[26px] leading-tight mb-4">Work creates <span className="torn px-1 text-ink" style={{ background: TEAL }}>content</span></p>
-          <ol className="grid gap-4">{WORK.map((s) => <Stop key={s.n} {...s} fill={TEAL} />)}</ol>
+      {/* Phones: the figure 8, stood up */}
+      <div className="md:hidden relative w-full max-w-[420px] mx-auto" style={{ aspectRatio: `${MW} / ${MH}` }}>
+        <svg viewBox={`0 0 ${MW} ${MH}`} className="absolute inset-0 w-full h-full overflow-visible text-[color:var(--text)]" aria-hidden="true">
+          <path d={M_PATH} fill="none" stroke="currentColor" strokeWidth="4" strokeDasharray="12 10" strokeLinecap="round" />
+          {M_CHEVRONS.map((c, i) => (
+            <path key={i} d="M-6,-7 L5,0 L-6,7" transform={`translate(${c.x.toFixed(1)} ${c.y.toFixed(1)}) rotate(${c.a.toFixed(1)})`} fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+          ))}
+          <path d={`M${MW - 96},${M_UPDATE[1] + 22} L${(M_UPDATE[0] + 7).toFixed(1)},${(M_UPDATE[1] + 3).toFixed(1)}`} fill="none" stroke="currentColor" strokeWidth="2.5" strokeDasharray="4 5" strokeLinecap="round" />
+          <circle cx={M_UPDATE[0] + 7} cy={M_UPDATE[1] + 3} r="5" fill={LILAC} stroke={INK} strokeWidth="2" />
+          {M_NODES.map(([x, y], i) => (
+            <g key={i}>
+              <circle cx={x} cy={y} r="19" fill={i < 3 ? TEAL : CYAN} stroke={INK} strokeWidth="2.5" />
+              <text x={x} y={y + 6} textAnchor="middle" fontSize="17" fontWeight="800" fill={INK}>{i + 1}</text>
+            </g>
+          ))}
+          {!still && (
+            <circle r="8" fill={ORANGE} stroke={INK} strokeWidth="2.5">
+              <animateMotion dur="20s" repeatCount="indefinite" path={M_PATH} />
+            </circle>
+          )}
+        </svg>
+
+        {[{ y: M_NODES[0][1], text: ["Work", "creates", "content"], fill: TEAL }, { y: M_NODES[3][1], text: ["Content", "creates", "work"], fill: CYAN }].map((l) => (
+          <p key={l.y} className="absolute font-display font-extrabold leading-[1.02] text-center text-[16px] -translate-x-1/2 -translate-y-1/2" style={{ left: pct(MCX, MW), top: pct(l.y, MH), width: pct(100, MW) }}>
+            {l.text.slice(0, -1).map((w) => <span key={w} className="block">{w}</span>)}
+            <span className="torn px-1 text-ink" style={{ background: l.fill }}>{l.text[l.text.length - 1]}</span>
+          </p>
+        ))}
+
+        {stops.map((s, i) => {
+          const [x, y] = M_NODES[i], L = M_LABEL[i];
+          return (
+            <div key={s.n} className={`absolute ${L.align}`} style={{ left: pct(x + L.dx, MW), top: pct(y + L.dy, MH), width: pct(L.w, MW), transform: L.tx }}>
+              <p className="font-display font-extrabold text-[14px] leading-tight">{s.title}</p>
+              <p className="text-[12px] leading-snug text-muted mt-0.5">{s.body}</p>
+            </div>
+          );
+        })}
+
+        <div className="absolute sticker-sm rounded-[12px] text-ink px-2 py-1.5" style={{ left: pct(MW - 96, MW), top: pct(M_UPDATE[1] - 18, MH), width: pct(96, MW), background: LILAC }}>
+          <p className="font-display font-extrabold text-[12.5px] leading-tight">{UPDATES.title}</p>
+          <p className="text-[11px] leading-snug mt-0.5">{UPDATES.body}</p>
         </div>
-        <p className="text-center font-display font-extrabold text-[28px] leading-none" aria-hidden="true">↓</p>
-        <div className="sticker rounded-[20px] bg-surface p-5">
-          <p className="font-display font-extrabold text-[26px] leading-tight mb-4">Content creates <span className="torn px-1 text-ink" style={{ background: CYAN }}>work</span></p>
-          <ol className="grid gap-4">{CONTENT.map((s) => <Stop key={s.n} {...s} fill={CYAN} />)}</ol>
-          <div className="mt-4 rounded-[14px] border-2 border-ink text-ink px-3 py-2" style={{ background: LILAC }}>
-            <p className="font-display font-extrabold text-[16px] leading-tight">{UPDATES.title}</p>
-            <p className="text-[14px] leading-snug">{UPDATES.body}</p>
-          </div>
-        </div>
-        <p className="text-center font-display font-extrabold text-[17px]">↺ Booked jobs, back to step 1</p>
       </div>
 
       {/* Screen readers: the loop once, in order */}
@@ -179,7 +230,7 @@ export function LoudFlywheel() {
         <li>Website updates every month feed steps 4 to 6. Booked jobs go back to step 1, and it repeats.</li>
       </ol>
 
-      <figure className="rounded-[20px] border-2 border-border bg-surface p-5 flex flex-col gap-3 m-0 w-full max-w-[620px] mx-auto">
+      {growth && <figure className="rounded-[20px] border-2 border-border bg-surface p-5 flex flex-col gap-3 m-0 w-full max-w-[620px] mx-auto">
         <figcaption className="font-display font-extrabold text-[20px]">Exponential Growth</figcaption>
         <svg viewBox="0 0 360 222" className="w-full h-auto text-[color:var(--text)]" role="img" aria-label="Line graph: social posts, 5-star reviews and website updates grow slowly at first, then sharply, as happy customers add up over time.">
           <defs>
@@ -212,7 +263,7 @@ export function LoudFlywheel() {
             </li>
           ))}
         </ul>
-      </figure>
+      </figure>}
     </div>
   );
 }

@@ -9,7 +9,9 @@ export type Field =
   | { id: string; kind: "text" | "textarea"; label: string; placeholder?: string; optional?: boolean; max?: number }
   // pick = the most they can choose; leave it out for no limit. Required chips need at least 1.
   | { id: string; kind: "chips"; label: string; options: string[]; pick?: number; optional?: boolean; other?: boolean }
-  | { id: string; kind: "choice"; label: string; options: string[]; optional?: boolean };
+  | { id: string; kind: "choice"; label: string; options: string[]; optional?: boolean }
+  // A dropdown. other = picking "Other" shows a fill-in box; the answer is saved as "Other: <what they typed>".
+  | { id: string; kind: "select"; label: string; options: string[]; optional?: boolean; other?: boolean };
 
 export type Step = { title: string; fields: Field[] };
 
@@ -34,6 +36,8 @@ export const STEPS: Step[] = [
       { id: "what", kind: "text", label: "What you do, in one sentence", placeholder: "We fix and replace water heaters and leaky pipes.", max: 200 },
       { id: "where", kind: "text", label: "Where you work", placeholder: "Springfield and the towns around it", max: 120 },
       { id: "site", kind: "text", label: "Website", placeholder: "Leave blank if you don't have one", optional: true, max: 120 },
+      // Brittany, 2026-12-05. Not sent to the AI writer; it rides along on mock-up requests (CRM note + alert email).
+      { id: "found", kind: "select", label: "How'd you find us?", options: ["Online Search", "Referral", "In Person", "Socials", "Other"], optional: true, other: true },
     ],
   },
   {

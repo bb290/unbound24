@@ -30,7 +30,7 @@ function clean(raw: unknown): { answers: Answers; missing: string[] } {
         if (list.length) answers[f.id] = list;
         else if (!f.optional) missing.push(f.id);
       } else {
-        const max = f.kind === "choice" ? 80 : (f.max ?? 500);
+        const max = f.kind === "choice" ? 80 : f.kind === "select" ? 140 : (f.max ?? 500);
         const s = typeof v === "string" ? v.trim().slice(0, max) : "";
         if (s) answers[f.id] = s;
         else if (!f.optional) missing.push(f.id);
