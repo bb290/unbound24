@@ -176,12 +176,12 @@ export function BrandGuideWidget({ variant = "home", introless = false }: { vari
   if (introless && stage === "intro") return null;
 
   return (
-    <div ref={top} data-bg-widget className="sticker rounded-[28px] bg-cyan text-ink p-6 sm:p-10 flex flex-col gap-5 scroll-mt-24">
+    <div ref={top} data-bg-widget className="sticker rounded-[6px] bg-cyan text-ink p-6 sm:p-10 flex flex-col gap-5 scroll-mt-24">
       {stage === "intro" && variant === "home" && (
         <>
-          <span className="label inline-block self-start rounded-full bg-[#FFFDF8] text-ink px-3 py-[7px]">Free brand guide</span>
+          <span className="label inline-block self-start text-ink tag">Free brand guide</span>
           <h2 className="font-display font-extrabold text-[36px] leading-[1.02] tracking-[-0.02em] sm:text-[52px]">Marketing Starts Here</h2>
-          <p className="sticker self-start rounded-2xl bg-teal text-ink px-4 py-2 font-display font-extrabold text-[26px] leading-tight sm:text-[32px]">No email required.</p>
+          <p className="sticker self-start rounded-[6px] bg-teal text-ink px-4 py-2 font-display font-extrabold text-[26px] leading-tight sm:text-[32px]">No email required.</p>
           <p className="text-[19px] leading-relaxed max-w-[44ch]">Answer a few questions about your business (about 5 minutes) and download your brand guide on the spot, with prompts to put it to work.</p>
           <button type="button" onClick={() => setStage("ask")} disabled={!status?.ready} className="btn btn-secondary self-start disabled:opacity-80 disabled:cursor-default">{status && !status.ready ? "Coming soon" : "Start"}</button>
         </>
@@ -226,7 +226,7 @@ export function BrandGuideWidget({ variant = "home", introless = false }: { vari
       {(stage === "writing" || stage === "done") && (
         <>
           <span className="label">{stage === "writing" ? "Writing your brand guide..." : "Brand guide"}</span>
-          <div className="rounded-[20px] border-2 border-ink bg-[#FFFDF8] text-ink p-5 sm:p-6 max-h-[520px] overflow-y-auto" aria-live="polite" aria-busy={stage === "writing"}>
+          <div className="rounded-[6px] border-2 border-ink bg-[#FFFDF8] text-ink p-5 sm:p-6 max-h-[520px] overflow-y-auto" aria-live="polite" aria-busy={stage === "writing"}>
             {guide ? <Preview markdown={guide} /> : <p className="text-[17px]">Reading your answers...</p>}
           </div>
           {stage === "done" && (
@@ -234,7 +234,7 @@ export function BrandGuideWidget({ variant = "home", introless = false }: { vari
               {/* Home: the guide stays a freebie and its next step is the Local + Loud application (Brittany, 2026-12-03).
                   /websites keeps the mock-up request. */}
               {variant === "home" ? (
-                <div className="rounded-[20px] border-2 border-ink bg-[#FFFDF8] text-ink p-5 sm:p-6 flex flex-col gap-3">
+                <div className="rounded-[6px] border-2 border-ink bg-[#FFFDF8] text-ink p-5 sm:p-6 flex flex-col gap-3">
                   <span className="label">Next step</span>
                   <p className="font-display font-extrabold text-[24px] leading-tight">Local + Loud: a custom online marketing system</p>
                   <p className="text-[17px] leading-relaxed">Basically, we&apos;re going to build your system together.</p>
@@ -269,7 +269,7 @@ export function BrandGuideWidget({ variant = "home", introless = false }: { vari
   );
 }
 
-const inputCls = "w-full rounded-xl border-2 border-ink bg-[#FFFDF8] text-ink px-3.5 text-[16px] placeholder:text-[#6b6d75] focus:outline-none focus:shadow-[0_0_0_4px_rgba(18,19,24,.25)]";
+const inputCls = "w-full rounded-[4px] border-2 border-ink bg-[#FFFDF8] text-ink px-3.5 text-[16px] placeholder:text-[#6b6d75] focus:outline-none focus:shadow-[0_0_0_4px_rgba(18,19,24,.25)]";
 
 function FieldInput({ field: f, value, onChange }: { field: Field; value: string | string[] | undefined; onChange: (v: string | string[]) => void }) {
   const id = `bg-${f.id}`;
@@ -350,7 +350,7 @@ function ChipsInput({ field: f, value, onChange }: { field: Extract<Field, { kin
 function Chip({ on, disabled, onClick, children }: { on: boolean; disabled?: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button type="button" onClick={onClick} disabled={disabled} aria-pressed={on}
-      className={`rounded-full border-2 border-ink px-3.5 py-1.5 font-bold text-[14px] transition ${on ? "bg-ink text-[#FFFDF8]" : "bg-[#FFFDF8] text-ink hover:bg-white"} disabled:opacity-40 disabled:cursor-not-allowed`}>
+      className={`rounded-[4px] border-2 border-ink px-3.5 py-1.5 font-bold text-[14px] transition ${on ? "bg-ink text-[#FFFDF8]" : "bg-[#FFFDF8] text-ink hover:bg-white"} disabled:opacity-40 disabled:cursor-not-allowed`}>
       {children}
     </button>
   );
@@ -468,7 +468,7 @@ function MockUp({ business, guide, found = "", cta = false }: { business: string
 
   if (state === "sent") {
     return (
-      <div className="sticker rounded-[20px] bg-teal text-ink p-5 sm:p-6 flex flex-col gap-2">
+      <div className="sticker rounded-[6px] bg-teal text-ink p-5 sm:p-6 flex flex-col gap-2">
         <p className="font-display font-extrabold text-[24px] leading-snug">Got it. Mock up coming.</p>
         <p className="leading-relaxed">We&apos;ll email your website mock up, review strategy, social media plan and SEO/AEO plan to {email} within 3 days. Meanwhile, download your brand guide below.</p>
         {missed > 0 && <p className="leading-relaxed font-bold">{missed === 1 ? "1 photo" : `${missed} photos`} didn&apos;t go through. Reply to our email with {missed === 1 ? "it" : "them"} and we&apos;ll use {missed === 1 ? "it" : "them"} too.</p>}
@@ -478,7 +478,7 @@ function MockUp({ business, guide, found = "", cta = false }: { business: string
 
   const sending = state === "sending";
   return (
-    <form onSubmit={send} className="sticker rounded-[20px] bg-[#FFFDF8] text-ink p-5 sm:p-6 flex flex-col gap-3">
+    <form onSubmit={send} className="sticker rounded-[6px] bg-[#FFFDF8] text-ink p-5 sm:p-6 flex flex-col gap-3">
       <span className="label">Free</span>
       <p className="font-display font-extrabold text-[26px] leading-[1.05] sm:text-[32px]">See it built</p>
       <p className="leading-relaxed text-[17px] font-bold">Submit, wait ~3 days &amp; get:</p>

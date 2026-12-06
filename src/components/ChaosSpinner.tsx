@@ -86,7 +86,7 @@ export function ChaosSpinner({ ctaHref }: { ctaHref: string }) {
     // (heading on top, result below), wheel right spanning both rows.
     <div className="grid gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-x-10 lg:gap-y-5">
       <div className="flex flex-col gap-5 min-w-0 lg:col-start-1 lg:row-start-1 lg:self-end">
-        <span className="label self-start rounded-full bg-lilac px-3 py-[7px] text-ink">Try it</span>
+        <span className="label self-start text-ink tag">Try it</span>
         <h2 className="font-display font-extrabold text-[38px] leading-none tracking-[-0.02em] sm:text-[56px]">
           {/* Heading changed and subheader removed (Brittany, 2026-12-04). */}
           Is this your{" "}
@@ -124,7 +124,7 @@ export function ChaosSpinner({ ctaHref }: { ctaHref: string }) {
         <div
           key={pop}
           aria-live="polite"
-          className="rounded-[20px] bg-surface sticker-sm p-5 min-h-[104px] flex flex-col justify-center gap-2 motion-safe:animate-[ub-pop_.45s_cubic-bezier(.2,1.6,.4,1)]"
+          className="rounded-[6px] bg-surface sticker-sm p-5 min-h-[104px] flex flex-col justify-center gap-2 motion-safe:animate-[ub-pop_.45s_cubic-bezier(.2,1.6,.4,1)]"
         >
           <span className={`font-display font-bold text-[26px] leading-[1.05] sm:text-[32px] ${last < 0 ? "text-muted" : ""}`}>
             {last < 0 ? "Hit spin to find out." : SPINNER_THINGS[last]}
@@ -136,7 +136,7 @@ export function ChaosSpinner({ ctaHref }: { ctaHref: string }) {
             <span>Chaos meter</span>
             <span className="font-mono">{spins} {spins === 1 ? "spin" : "spins"}</span>
           </div>
-          <div className="h-4 rounded-full border-2 border-border bg-surface overflow-hidden">
+          <div className="h-4 rounded-[3px] border-2 border-border bg-surface overflow-hidden">
             <i
               className="block h-full transition-[width] duration-500"
               style={{ width: `${Math.min(100, spins * 9)}%`, background: "repeating-linear-gradient(-45deg, #121318 0 6px, #03C0E8 6px 12px)" }}

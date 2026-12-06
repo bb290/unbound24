@@ -55,7 +55,7 @@ export function PenguinOfWisdom() {
         {/* Speech bubble */}
         <div
           aria-live="polite"
-          className={`mb-2 mr-2 max-w-[min(300px,calc(100vw-32px))] rounded-[18px] sticker-sm bg-surface px-4 py-3 origin-bottom-right transition-all duration-200 ${open ? "opacity-100 scale-100" : "opacity-0 scale-90 pointer-events-none"}`}
+          className={`mb-2 mr-2 max-w-[min(300px,calc(100vw-32px))] rounded-[6px] sticker-sm bg-surface px-4 py-3 origin-bottom-right transition-all duration-200 ${open ? "opacity-100 scale-100" : "opacity-0 scale-90 pointer-events-none"}`}
         >
           {q && (
             <>

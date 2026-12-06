@@ -35,9 +35,9 @@ export function ResourceSections({ sections }: { sections: ResourceSection[] }) 
 
       {active && createPortal(
         <div className="fixed inset-0 z-[60] grid place-items-center bg-[#121318]/60 p-4" onClick={() => setActive(null)}>
-          <div role="dialog" aria-modal="true" aria-labelledby="res-title" onClick={(e) => e.stopPropagation()} className="sticker rounded-[24px] bg-surface w-full max-w-[440px] p-6 flex flex-col gap-4 motion-safe:animate-[ub-pop_.35s_cubic-bezier(.2,1.6,.4,1)]">
+          <div role="dialog" aria-modal="true" aria-labelledby="res-title" onClick={(e) => e.stopPropagation()} className="sticker rounded-[6px] bg-surface w-full max-w-[440px] p-6 flex flex-col gap-4 motion-safe:animate-[ub-pop_.35s_cubic-bezier(.2,1.6,.4,1)]">
             <div className="flex items-start justify-between gap-4">
-              <span className="label rounded-full px-3 py-[7px] text-ink" style={{ background: FILL[active.section.fill] }}>More about it</span>
+              <span className="label text-ink tag">More about it</span>
               <button type="button" onClick={() => setActive(null)} aria-label="Close" className="w-9 h-9 grid place-items-center rounded-full border-2 border-border text-lg leading-none">&times;</button>
             </div>
             <div className="flex flex-col gap-1">
@@ -68,7 +68,7 @@ function Section({ section, onPick }: { section: ResourceSection; onPick: (item:
   const items = open ? section.items : section.items.slice(0, SHOWN);
 
   return (
-    <div className="sticker rounded-[24px] bg-surface overflow-hidden">
+    <div className="sticker rounded-[6px] bg-surface overflow-hidden">
       <button
         type="button"
         onClick={() => extra > 0 && setOpen(!open)}
@@ -93,11 +93,11 @@ function Section({ section, onPick }: { section: ResourceSection; onPick: (item:
             <button
               type="button"
               onClick={() => onPick(item)}
-              className="lift w-full text-left rounded-2xl border-2 border-border bg-card px-4 py-3 flex flex-col gap-1"
+              className="lift w-full text-left rounded-[6px] border-2 border-border bg-card px-4 py-3 flex flex-col gap-1"
             >
               <span className="flex items-start justify-between gap-3">
                 <span className="font-display font-bold text-[18px] leading-snug">{item.title}</span>
-                {item.placeholder && <span className="shrink-0 rounded-full border border-line px-2 py-0.5 text-[11px] font-bold text-muted">Placeholder</span>}
+                {item.placeholder && <span className="shrink-0 rounded-[4px] border border-line px-2 py-0.5 text-[11px] font-bold text-muted">Placeholder</span>}
               </span>
               <span className="text-[15px] text-muted leading-snug">{item.short}</span>
             </button>

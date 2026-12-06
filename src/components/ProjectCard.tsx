@@ -26,7 +26,7 @@ export function ProjectCard({ site }: { site: SiteBuilt }) {
 
 
   return (
-    <article className="sticker rounded-[28px] overflow-hidden bg-surface">
+    <article className="sticker rounded-[6px] overflow-hidden bg-surface">
       <div className="relative border-b-2 border-border bg-surface-2" aria-roledescription="carousel" aria-label={`${site.name} screens`}>
         <div ref={track} onScroll={onScroll} className="flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {site.shots.map((label, i) => (
@@ -83,7 +83,7 @@ export function ProjectCard({ site }: { site: SiteBuilt }) {
             <div>
               <dt className="font-bold">Components:</dt>
               <dd className="mt-1.5 flex flex-wrap gap-1.5">
-                {site.components.map((c) => <span key={c} className="rounded-full border border-border bg-surface-2 px-2.5 py-0.5 text-[13px] font-bold">{c}</span>)}
+                {site.components.map((c) => <span key={c} className="rounded-[4px] border border-border bg-surface-2 px-2.5 py-0.5 text-[13px] font-bold">{c}</span>)}
               </dd>
             </div>
           </dl>

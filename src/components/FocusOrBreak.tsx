@@ -56,10 +56,10 @@ function CardButton({ fill, title, sub, onClick }: { fill: string; title: string
     <button
       type="button"
       onClick={onClick}
-      className={`lift sticker rounded-[28px] ${fill} text-ink text-center px-7 py-9 sm:px-9 sm:py-12 flex flex-col items-center justify-center min-h-[180px] sm:min-h-[240px]`}
+      className={`lift sticker rounded-[6px] ${fill} text-ink text-center px-7 py-9 sm:px-9 sm:py-12 flex flex-col items-center justify-center min-h-[180px] sm:min-h-[240px]`}
     >
       <span className="font-display font-extrabold text-[40px] leading-[0.95] tracking-[-0.02em] sm:text-[56px]">{title}</span>
-      <span className="mt-4 label rounded-full bg-[#FFFDF8] text-ink px-3 py-[7px]">{sub}</span>
+      <span className="mt-4 label text-ink tag">{sub}</span>
     </button>
   );
 }
@@ -73,7 +73,7 @@ function Modal({ children, label, onClose, wide, hidden = false }: { children: R
           aria-modal="true"
           aria-label={label}
           onClick={(e) => e.stopPropagation()}
-          className={`relative w-full ${wide ? "max-w-[960px]" : "max-w-[500px]"} rounded-[28px] bg-background sticker p-5 pt-14 sm:p-8 sm:pt-14 motion-safe:animate-[ub-pop_.35s_cubic-bezier(.2,1.6,.4,1)]`}
+          className={`relative w-full ${wide ? "max-w-[960px]" : "max-w-[500px]"} rounded-[6px] bg-background sticker p-5 pt-14 sm:p-8 sm:pt-14 motion-safe:animate-[ub-pop_.35s_cubic-bezier(.2,1.6,.4,1)]`}
         >
           <button type="button" onClick={onClose} aria-label="Close" className="absolute right-4 top-4 w-9 h-9 grid place-items-center rounded-full border-2 border-border bg-surface text-lg leading-none">&times;</button>
           {children}

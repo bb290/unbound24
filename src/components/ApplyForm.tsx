@@ -6,7 +6,7 @@
 import { useState } from "react";
 
 const inputCls =
-  "w-full rounded-xl border-2 border-ink bg-[#FFFDF8] text-ink px-3.5 text-[16px] placeholder:text-[#6b6d75] focus:outline-none focus:shadow-[0_0_0_4px_rgba(18,19,24,.25)]";
+  "w-full rounded-[4px] border-2 border-ink bg-[#FFFDF8] text-ink px-3.5 text-[16px] placeholder:text-[#6b6d75] focus:outline-none focus:shadow-[0_0_0_4px_rgba(18,19,24,.25)]";
 
 const YEARS = ["Less than 1 year", "1 to 3 years", "3 to 10 years", "10+ years"];
 const REVENUE = ["Under $250k", "$250k to $750k", "$750k to $2M", "$2M+"];
@@ -41,7 +41,7 @@ export function ApplyForm() {
 
   if (state === "sent") {
     return (
-      <div className="sticker rounded-[24px] bg-teal text-ink p-7 sm:p-10 flex flex-col gap-3 text-center items-center" role="status">
+      <div className="sticker rounded-[6px] bg-teal text-ink p-7 sm:p-10 flex flex-col gap-3 text-center items-center" role="status">
         <p className="font-display font-extrabold text-[32px] leading-tight">Got it!</p>
         <p className="text-[18px] leading-relaxed max-w-[44ch]">I&apos;ll review your application within 48 hours and reach out. If you qualify, I&apos;ll send you a link to schedule a call. If not, I&apos;ll let you know.</p>
       </div>
@@ -49,7 +49,7 @@ export function ApplyForm() {
   }
 
   return (
-    <form onSubmit={submit} className="sticker rounded-[24px] bg-surface text-foreground p-6 sm:p-10 flex flex-col gap-5">
+    <form onSubmit={submit} className="sticker rounded-[6px] bg-surface text-foreground p-6 sm:p-10 flex flex-col gap-5">
       <div className="grid gap-4 sm:grid-cols-2">
         {FIELDS.map((f) => (
           <div key={f.id} className={`flex flex-col gap-1.5 ${f.wide ? "sm:col-span-2" : ""}`}>

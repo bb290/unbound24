@@ -46,7 +46,7 @@ export function MobileMenu({ services, links, active }: { services: Service[]; l
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="inline-flex items-center gap-2 h-[40px] pl-3 pr-3.5 rounded-full sticker-sm bg-surface text-foreground font-bold text-[15px]"
+        className="inline-flex items-center gap-2 h-[40px] pl-3 pr-3.5 rounded-[4px] sticker-sm bg-surface text-foreground font-bold text-[15px]"
       >
         <svg viewBox="0 0 20 20" aria-hidden="true" className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
           {open ? <path d="M5 5l10 10M15 5L5 15" /> : <path d="M3 5.5h14M3 10h14M3 14.5h14" />}
@@ -69,7 +69,7 @@ export function MobileMenu({ services, links, active }: { services: Service[]; l
                     href={service.href}
                     onClick={() => setOpen(false)}
                     aria-current={service.href === active ? "page" : undefined}
-                    className="flex flex-col justify-center min-h-[56px] px-3 py-2 rounded-xl bg-card text-foreground"
+                    className="flex flex-col justify-center min-h-[56px] px-3 py-2 rounded-[4px] bg-card text-foreground"
                   >
                     <span className="text-[17px] font-extrabold">{service.label}</span>
                     <span className="text-[14px] font-semibold text-muted">{service.sub}</span>

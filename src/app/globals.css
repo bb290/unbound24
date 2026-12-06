@@ -107,14 +107,11 @@ body {
 }
 
 @layer components {
-/* Sticker shapes: 2px border, hard offset shadow, pressing moves it into its shadow. */
-.sticker {
-  border: 2px solid var(--border);
-  box-shadow: 4px 4px 0 var(--shadow);
-}
+/* Design C, "torn paper, grown up" (Brittany, 2026-12-06): flat panels with a 2px ink border and small corners.
+   No offset shadows except on the main button, nothing tilted, no pills. */
+.sticker,
 .sticker-sm {
   border: 2px solid var(--border);
-  box-shadow: 2px 2px 0 var(--shadow);
 }
 .btn {
   display: inline-flex;
@@ -123,7 +120,7 @@ body {
   gap: 8px;
   height: 52px;
   padding: 0 26px;
-  border-radius: 999px;
+  border-radius: 4px;
   border: 2px solid var(--border);
   font-family: var(--font-rubik), system-ui, sans-serif;
   font-weight: 700;
@@ -131,13 +128,14 @@ body {
   text-decoration: none;
   transition: transform 120ms cubic-bezier(.2,.8,.2,1), box-shadow 120ms cubic-bezier(.2,.8,.2,1);
 }
-.btn-primary { background: var(--cyan); color: var(--on-fill); box-shadow: 4px 4px 0 var(--shadow); }
-.btn-secondary { background: var(--surface); color: var(--text); box-shadow: 2px 2px 0 var(--shadow); }
-.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--shadow); }
-.btn:active { transform: translate(4px, 4px); box-shadow: none; }
+.btn-primary { background: var(--cyan); color: var(--on-fill); box-shadow: 3px 3px 0 var(--shadow); }
+.btn-secondary { background: transparent; color: var(--text); transition: background-color 120ms ease; }
+.btn-secondary:hover { background: var(--surface); }
+.btn-primary:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--shadow); }
+.btn-primary:active { transform: translate(3px, 3px); box-shadow: none; }
 
-.lift { transition: transform 200ms cubic-bezier(.2,.8,.2,1), box-shadow 200ms cubic-bezier(.2,.8,.2,1); }
-.lift:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--shadow); }
+.lift { transition: transform 200ms cubic-bezier(.2,.8,.2,1); }
+.lift:hover { transform: translateY(-2px); }
 
 }
 
@@ -146,9 +144,17 @@ body {
   display: inline-block;
   color: var(--on-fill);
   padding: 0 .16em;
-  transform: rotate(-2deg);
   clip-path: polygon(0% 8%,14% 0%,32% 6%,51% 0%,70% 5%,88% 0%,100% 7%,97% 38%,100% 66%,96% 100%,78% 93%,57% 100%,36% 94%,17% 100%,0% 93%,3% 62%,0% 34%);
 }
+
+/* A torn sheet of paper behind a panel (the hero's Found / Qualified / Booked). */
+.torn-paper {
+  clip-path: polygon(0% 3%,14% 0%,32% 2.5%,51% 0%,70% 2%,88% 0%,100% 3%,98.5% 38%,100% 66%,98% 100%,78% 97%,57% 100%,36% 97.5%,17% 100%,0% 97%,1.5% 62%,0% 34%);
+}
+
+/* Bracket label, "[ LIKE THIS ]", in place of the old pills. */
+.tag::before { content: "[\00a0"; }
+.tag::after { content: "\00a0]"; }
 
 .label {
   font-family: var(--font-dm-mono), ui-monospace, monospace;
@@ -170,7 +176,7 @@ body {
 }
 
 /* The logo is black ink; in dark mode it sits on a cream chip like a sticker. */
-.logo-chip { display: inline-flex; align-items: center; border-radius: 12px; padding: 2px 6px; }
+.logo-chip { display: inline-flex; align-items: center; border-radius: 6px; padding: 2px 6px; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .logo-chip { background: var(--cream); border: 2px solid var(--border); }
 }
@@ -179,12 +185,14 @@ body {
 @keyframes ub-coil { to { stroke-dashoffset: -14; } }
 
 /* Gentle float for the Website Dev closing box (Brittany, 2026-11-17: "this whole box should have a gentle motion"). */
-@keyframes float-gentle { 0%, 100% { transform: translateY(0) rotate(-0.4deg); } 50% { transform: translateY(-8px) rotate(0.4deg); } }
+@keyframes float-gentle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 .float-gentle { animation: float-gentle 6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .float-gentle { animation: none; } }
 
 /* Orange call-to-action buttons on the Website Dev page (Brittany, 2026-11-17: "make CTA button orangish color on all boxes"). */
-.btn-cta { background: #FFB27A; color: #121318; }
+.btn-cta { background: #FFB27A; color: #121318; box-shadow: 3px 3px 0 var(--shadow); }
+.btn-cta:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--shadow); }
+.btn-cta:active { transform: translate(3px, 3px); box-shadow: none; }
 
 /* Local + Loud flywheel (2026-11-17). */
 @keyframes ub-flywheel-spin { to { transform: rotate(360deg); } }

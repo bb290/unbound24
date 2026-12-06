@@ -158,7 +158,7 @@ export function BeastModeTimer() {
         </ol>
       </div>
 
-      <div className="sticker rounded-[28px] bg-surface p-5 sm:p-6 flex flex-col gap-5 min-w-0">
+      <div className="sticker rounded-[6px] bg-surface p-5 sm:p-6 flex flex-col gap-5 min-w-0">
         {!run ? (
           <>
             <fieldset className="flex flex-col gap-2.5">
@@ -166,7 +166,7 @@ export function BeastModeTimer() {
               <div className="flex flex-wrap gap-2">
                 {LENGTHS.map((l) => (
                   <button key={l.label} type="button" onClick={() => setSessions(l.sessions)} aria-pressed={sessions === l.sessions}
-                    className={`rounded-full border-2 border-border px-4 py-2 font-bold text-[15px] transition ${sessions === l.sessions ? "bg-teal text-ink" : "bg-surface hover:bg-surface-2"}`}>
+                    className={`rounded-[4px] border-2 border-border px-4 py-2 font-bold text-[15px] transition ${sessions === l.sessions ? "bg-teal text-ink" : "bg-surface hover:bg-surface-2"}`}>
                     {l.label}
                   </button>
                 ))}
@@ -177,7 +177,7 @@ export function BeastModeTimer() {
           </>
         ) : run.done ? (
           <div className="flex flex-col items-center text-center gap-4 py-6" aria-live="polite">
-            <span className="label rounded-full bg-teal px-3 py-[7px] text-ink">Done</span>
+            <span className="label text-ink tag">Done</span>
             <p className="font-display font-extrabold text-[40px] leading-none sm:text-[52px]">
               {run.phases.filter((p) => p.kind === "on").length * ON} minutes.
             </p>
@@ -205,7 +205,7 @@ export function BeastModeTimer() {
               {run.pausedLeft !== null && <p className="text-sm font-bold text-muted">Paused</p>}
             </div>
 
-            <div className="h-4 rounded-full border-2 border-border bg-surface overflow-hidden" aria-hidden="true">
+            <div className="h-4 rounded-[3px] border-2 border-border bg-surface overflow-hidden" aria-hidden="true">
               <span className={`block h-full transition-[width] duration-300 ${isOn ? "bg-teal" : "bg-lilac"}`} style={{ width: `${Math.min(100, frac * 100)}%` }} />
             </div>
 

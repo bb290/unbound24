@@ -1,7 +1,8 @@
 // Small building blocks shared by the home and Local + Loud pages (Unbound design system).
 
-export function Label({ children, fill = "bg-teal" }: { children: React.ReactNode; fill?: string }) {
-  return <span className={`label inline-block self-start rounded-full ${fill} text-ink px-3 py-[7px]`}>{children}</span>;
+// Bracket label, "[ LIKE THIS ]" (design C, Brittany 2026-12-06: no pills). `fill` is kept so old calls still work; it no longer paints a background.
+export function Label({ children }: { children: React.ReactNode; fill?: string }) {
+  return <span className="label tag inline-block self-start">{children}</span>;
 }
 
 export function Section({ id, children, tinted = false }: { id?: string; children: React.ReactNode; tinted?: boolean }) {

@@ -38,12 +38,12 @@ function Icon({ name, className = "w-7 h-7" }: { name: IconName; className?: str
 }
 
 const FOR_YOU = [
-  { line: "\"Maybe I should quit this & get a job.\"", fill: "bg-cyan", tilt: "-rotate-1" },
-  { line: "One month it's \"this is awesome, we should hire!\" The next it's \"This sucks, we can't make payroll.\"", fill: "bg-surface", tilt: "rotate-1" },
-  { line: "You're chasing business, with constant worry and rollercoaster emotions.", fill: "bg-lilac", tilt: "-rotate-[0.5deg]" },
-  { line: "\"Did I post? What should I post? Do I need to learn TikTok dances?? Did I ask for a review?\"", fill: "bg-surface", tilt: "rotate-[0.5deg]" },
-  { line: "You've tried an agency or ads, and there was no cohesion or consistency to it.", fill: "bg-teal", tilt: "-rotate-1" },
-  { line: "You're at your desk before a job trying to fix the website, and it just feels scattered and all over the place.", fill: "bg-surface", tilt: "rotate-1" },
+  { line: "\"Maybe I should quit this & get a job.\"", fill: "bg-cyan" },
+  { line: "One month it's \"this is awesome, we should hire!\" The next it's \"This sucks, we can't make payroll.\"", fill: "bg-surface" },
+  { line: "You're chasing business, with constant worry and rollercoaster emotions.", fill: "bg-lilac" },
+  { line: "\"Did I post? What should I post? Do I need to learn TikTok dances?? Did I ask for a review?\"", fill: "bg-surface" },
+  { line: "You've tried an agency or ads, and there was no cohesion or consistency to it.", fill: "bg-teal" },
+  { line: "You're at your desk before a job trying to fix the website, and it just feels scattered and all over the place.", fill: "bg-surface" },
 ];
 
 const SHIFTS = [
@@ -104,25 +104,20 @@ export default function LocalLoud() {
 
       {/* 1. Opening promise */}
       <header className="relative max-w-[1200px] mx-auto px-4 pt-12 pb-16 sm:px-8 sm:pt-20 sm:pb-20 flex flex-col items-center text-center gap-7">
-        {/* Doodles */}
-        <span className="absolute left-[6%] top-[70px] text-cyan hidden sm:block rotate-12"><Icon name="star" className="w-14 h-14 fill-cyan stroke-ink" /></span>
-        <span className="absolute right-[8%] top-[120px] text-ink hidden sm:block"><Icon name="spark" className="w-12 h-12" /></span>
-        <span className="absolute left-[10%] top-[300px] text-teal hidden lg:block -rotate-6"><Icon name="squiggle" className="w-24 h-12" /></span>
-        <span className="absolute right-[12%] top-[310px] hidden lg:block rotate-6"><Icon name="star" className="w-9 h-9 fill-lilac stroke-ink" /></span>
 
         {/* Hero copy matches the home page's Local + Loud section (Brittany, 2026-12-05). */}
-        <span className="label rounded-full border-2 border-ink bg-lilac text-ink px-3 py-[7px] -rotate-2">Custom Online Marketing System</span>
+        <span className="label text-ink tag">Custom Online Marketing System</span>
         <div className="flex flex-col items-center gap-5">
           <h1 className="font-display font-extrabold text-[44px] leading-[0.95] tracking-[-0.02em] sm:text-[80px]">
             Local + <span className="torn bg-cyan">Loud</span>
           </h1>
           <p className="font-display font-bold text-[22px] leading-snug sm:text-[30px] max-w-[30ch]">
-            Get my entire system, <span className="torn bg-teal">retrofitted to your business.</span>
+            Get my entire system, retrofitted to your business.
           </p>
           <p className="text-[19px] leading-relaxed max-w-[48ch] sm:text-[21px]">In 12 weeks, you&apos;ll have a simple system to consistently book jobs you want, with people you like, at margins you deserve.</p>
           <p className="text-[18px] text-muted max-w-[52ch]">For home service businesses. I help local businesses find the people they can help.</p>
         </div>
-        <div className="sticker rounded-[28px] bg-surface-2 aspect-video w-full max-w-[880px] grid place-items-center">
+        <div className="sticker rounded-[6px] bg-surface-2 aspect-video w-full max-w-[880px] grid place-items-center">
           <div className="flex flex-col items-center gap-3 text-center px-6">
             <span className="grid place-items-center w-16 h-16 rounded-full bg-cyan border-2 border-border text-ink" aria-hidden="true">
               <svg viewBox="0 0 20 20" className="w-7 h-7 ml-1"><path d="M6 4l10 6-10 6z" fill="currentColor" /></svg>
@@ -132,11 +127,11 @@ export default function LocalLoud() {
         </div>
         <ol className="grid gap-4 w-full max-w-[880px] sm:grid-cols-3 text-left">
           {[
-            { k: "Found", v: "People search for you and find you.", fill: "bg-cyan", tilt: "sm:-rotate-2" },
-            { k: "Qualified", v: "Quizzes, instant estimates and tools sort the right customers in.", fill: "bg-teal", tilt: "sm:rotate-1" },
-            { k: "Booked", v: "They read your reviews and book online.", fill: "bg-lilac", tilt: "sm:-rotate-1" },
+            { k: "Found", v: "People search for you and find you.", fill: "bg-cyan" },
+            { k: "Qualified", v: "Quizzes, instant estimates and tools sort the right customers in.", fill: "bg-teal" },
+            { k: "Booked", v: "They read your reviews and book online.", fill: "bg-lilac" },
           ].map((x, i) => (
-            <li key={x.k} className={`sticker rounded-[20px] ${x.fill} ${x.tilt} text-ink p-5 flex flex-col gap-1.5`}>
+            <li key={x.k} className={`sticker rounded-[6px] ${x.fill} text-ink p-5 flex flex-col gap-1.5`}>
               <span className="label opacity-70">Step {i + 1}</span>
               <span className="font-display font-extrabold text-[28px] leading-none">{x.k}.</span>
               <span className="text-[16px] leading-snug">{x.v}</span>
@@ -152,7 +147,7 @@ export default function LocalLoud() {
           <div className="text-center"><H2>This is for you if</H2></div>
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {FOR_YOU.map((n) => (
-              <li key={n.line} className={`sticker rounded-[20px] ${n.fill} ${n.tilt} text-ink p-6 flex flex-col gap-3`}>
+              <li key={n.line} className={`sticker rounded-[6px] ${n.fill} text-ink p-6 flex flex-col gap-3`}>
                 <span aria-hidden="true" className="font-display font-extrabold text-[56px] leading-[0.6] h-7">&ldquo;</span>
                 <p className="font-display font-bold text-[19px] leading-snug">{n.line}</p>
               </li>
@@ -196,9 +191,9 @@ export default function LocalLoud() {
           <ul className="flex flex-col gap-5 max-w-[960px] mx-auto w-full">
             {SHIFTS.map((s) => (
               <li key={s.after} className="grid gap-3 md:grid-cols-[1fr_auto_1fr] items-center">
-                <p className="rounded-[20px] bg-[#c4c4c4] text-ink border-2 border-border p-5 flex gap-2.5 text-[17px] leading-snug line-through decoration-2 decoration-ink/50"><Cross />{s.before}</p>
+                <p className="rounded-[6px] bg-[#c4c4c4] text-ink border-2 border-border p-5 flex gap-2.5 text-[17px] leading-snug line-through decoration-2 decoration-ink/50"><Cross />{s.before}</p>
                 <span className="justify-self-center grid place-items-center w-12 h-12 rounded-full bg-foreground text-background rotate-90 md:rotate-0"><Icon name="arrow" className="w-6 h-6" /></span>
-                <p className="sticker rounded-[20px] bg-teal text-ink p-5 flex gap-2.5 font-display font-bold text-[20px] leading-snug"><Check fill="#FFFDF8" className="w-6 h-6 mt-[2px]" />{s.after}</p>
+                <p className="sticker rounded-[6px] bg-teal text-ink p-5 flex gap-2.5 font-display font-bold text-[20px] leading-snug"><Check fill="#FFFDF8" className="w-6 h-6 mt-[2px]" />{s.after}</p>
               </li>
             ))}
           </ul>
@@ -211,7 +206,7 @@ export default function LocalLoud() {
           <div className="text-center"><H2>What has to be in place</H2></div>
           <div className="grid gap-6 md:grid-cols-3">
             {COMPONENTS.map((c) => (
-              <div key={c.name} className={`sticker rounded-[24px] ${c.fill} text-ink p-6 sm:p-7 flex flex-col gap-3`}>
+              <div key={c.name} className={`sticker rounded-[6px] ${c.fill} text-ink p-6 sm:p-7 flex flex-col gap-3`}>
                 <span className="grid place-items-center w-14 h-14 rounded-full border-2 border-ink bg-[#FFFDF8] text-ink"><Icon name={c.icon} /></span>
                 <h3 className="font-display font-extrabold text-[28px] leading-tight">{c.name}</h3>
                 <p className="font-bold text-[17px] leading-snug">{c.what}</p>
@@ -232,7 +227,7 @@ export default function LocalLoud() {
             <span aria-hidden="true" className="md:hidden absolute top-4 bottom-4 left-7 border-l-[3px] border-dashed border-ink" />
             {PATH.map((p, i) => (
               <li key={p.step} className="relative grid grid-cols-[56px_1fr] gap-4 md:flex md:flex-col md:items-center md:text-center md:gap-3">
-                <span className={`relative z-10 grid place-items-center w-14 h-14 rounded-full border-2 border-ink ${p.fill} text-ink font-display font-extrabold text-[22px] shadow-[3px_3px_0_var(--shadow)]`}>{i + 1}</span>
+                <span className={`relative z-10 grid place-items-center w-14 h-14 rounded-full border-2 border-ink ${p.fill} text-ink font-display font-extrabold text-[22px]`}>{i + 1}</span>
                 <div className="flex flex-col gap-1.5">
                   <h3 className="font-display font-extrabold text-[26px] leading-tight">{p.step}</h3>
                   {p.detail && <p className="text-[15px] leading-snug text-muted">{p.detail}</p>}
@@ -247,12 +242,12 @@ export default function LocalLoud() {
       {/* 7. What you get + 9. Investment */}
       <Section id="package" tinted>
         <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] items-center">
-          <div className="rounded-[24px] bg-surface border-2 border-border p-6 sm:p-10 flex flex-col gap-6">
+          <div className="rounded-[6px] bg-surface border-2 border-border p-6 sm:p-10 flex flex-col gap-6">
             <H2>What you get</H2>
             <ul className="flex flex-col gap-4">
               {GETS.map((g) => (
                 <li key={g.item} className="grid grid-cols-[52px_1fr] gap-4 items-center">
-                  <span className={`grid place-items-center w-[52px] h-[52px] rounded-2xl border-2 border-ink ${g.fill} text-ink`}><Icon name={g.icon} /></span>
+                  <span className={`grid place-items-center w-[52px] h-[52px] rounded-[6px] border-2 border-ink ${g.fill} text-ink`}><Icon name={g.icon} /></span>
                   <span className="text-[18px] font-bold leading-snug">{g.item}</span>
                 </li>
               ))}
@@ -261,7 +256,7 @@ export default function LocalLoud() {
             <p className="text-[17px] leading-relaxed">8 1:1 calls with me, to build it and hand it off to you and your staff.</p>
           </div>
           <div className="relative">
-            <div className="sticker rounded-[28px] bg-lilac text-ink p-7 sm:p-9 flex flex-col items-center text-center gap-4 rotate-1">
+            <div className="sticker rounded-[6px] bg-lilac text-ink p-7 sm:p-9 flex flex-col items-center text-center gap-4">
               <span className="label">12 weeks · 8 1:1 calls</span>
               <p className="font-display font-extrabold text-[72px] leading-none tracking-[-0.02em]">$3,000</p>
               <p className="font-bold text-[17px]">Total.</p>
@@ -275,12 +270,11 @@ export default function LocalLoud() {
       <Section id="why">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] items-center">
           <div className="relative max-w-[460px] mx-auto w-full">
-            <span aria-hidden="true" className="absolute -inset-3 rounded-[32px] bg-[#FFB27A] border-2 border-ink rotate-[4deg]" />
-            <div className="relative sticker rounded-[28px] overflow-hidden -rotate-2 bg-surface">
+            <span aria-hidden="true" className="absolute -inset-3 rounded-[6px] bg-[#FFB27A] border-2 border-ink translate-x-3 translate-y-3" />
+            <div className="relative sticker rounded-[6px] overflow-hidden bg-surface">
               <Image src="/about/brittany.jpg" alt="Brittany in sunglasses and a blue tank top, arm around a carved wooden statue" width={1100} height={1088} sizes="460px" className="w-full h-auto block" />
             </div>
-            <span className="absolute -top-5 -right-3 rotate-[8deg] sticker-sm rounded-full bg-cyan border-2 border-ink text-ink px-4 py-2 font-display font-extrabold text-[18px]">Hi, this is B.</span>
-            <span className="absolute -bottom-4 -left-4 rotate-[-8deg]"><Icon name="star" className="w-12 h-12 fill-lilac stroke-ink" /></span>
+            <span className="absolute -top-4 right-4 rounded-[4px] bg-cyan border-2 border-ink text-ink px-3 py-1.5 font-display font-extrabold text-[17px]">Hi, this is B.</span>
           </div>
           <div className="flex flex-col gap-6">
             <H2>Why me</H2>
@@ -293,15 +287,15 @@ export default function LocalLoud() {
               </ul>
             </div>
             <ul className="grid gap-4 sm:grid-cols-3 pt-2">
-              <li className="sticker-sm rounded-[20px] bg-lilac text-ink border-2 border-ink p-5 flex flex-col gap-2 -rotate-1">
+              <li className="sticker-sm rounded-[6px] bg-lilac text-ink border-2 border-ink p-5 flex flex-col gap-2">
                 <span className="font-display font-extrabold text-[26px] leading-none">1★ → 5★</span>
                 <span className="text-[15px] leading-snug">I rebuilt my service business, Sagareus, from occasional one-star reviews to consistent 5-star reviews. After 3 years of consistent posting, it averages 14 organic leads a month (peaked at 23 in Aug 2026).</span>
               </li>
-              <li className="sticker-sm rounded-[20px] bg-teal text-ink border-2 border-ink p-5 flex flex-col gap-2 rotate-1">
+              <li className="sticker-sm rounded-[6px] bg-teal text-ink border-2 border-ink p-5 flex flex-col gap-2">
                 <span className="font-display font-extrabold text-[26px] leading-none">+38%</span>
                 <span className="text-[15px] leading-snug">French Roofing got 38% more Google reviews in 2026 than in 2025.</span>
               </li>
-              <li className="sticker-sm rounded-[20px] bg-cyan text-ink border-2 border-ink p-5 flex flex-col gap-2 -rotate-1">
+              <li className="sticker-sm rounded-[6px] bg-cyan text-ink border-2 border-ink p-5 flex flex-col gap-2">
                 <span className="font-display font-extrabold text-[26px] leading-none flex items-center gap-1">Confident<svg viewBox="0 0 24 24" className="w-6 h-6 shrink-0" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-label="up"><path d="M12 20V5" /><path d="M5 11l7-7 7 7" /></svg></span>
                 <span className="text-[15px] leading-snug">Malorie Moon was hiding. Self reported confidence boost allows her to cold outreach to local daycares.</span>
               </li>
@@ -313,7 +307,7 @@ export default function LocalLoud() {
       {/* Who it's for (kept from the live page) */}
       <Section id="fit" tinted>
         <div className="grid gap-6 md:grid-cols-2">
-          <div className="rounded-[20px] bg-surface border-2 border-border p-6 sm:p-8 flex flex-col gap-4">
+          <div className="rounded-[6px] bg-surface border-2 border-border p-6 sm:p-8 flex flex-col gap-4">
             <h3 className="font-display font-bold text-[26px] text-center">Who it&apos;s for</h3>
             <ul className="flex flex-col gap-2.5">
               {["Owner operators of local service based businesses", "1+ year in business", "$750k+ Gross Revenue / year"].map((i) => (
@@ -321,7 +315,7 @@ export default function LocalLoud() {
               ))}
             </ul>
           </div>
-          <div className="rounded-[20px] bg-surface border-2 border-border p-6 sm:p-8 flex flex-col gap-4">
+          <div className="rounded-[6px] bg-surface border-2 border-border p-6 sm:p-8 flex flex-col gap-4">
             <h3 className="font-display font-bold text-[26px] text-center">Who it&apos;s not for</h3>
             <ul className="flex flex-col gap-2.5 text-[16px]">
               <li className="flex gap-2.5 leading-snug"><Cross />Brand new businesses still figuring out what they do</li>

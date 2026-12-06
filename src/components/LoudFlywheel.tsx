@@ -173,7 +173,7 @@ export function LoudFlywheel({ growth = true }: { growth?: boolean } = {}) {
           );
         })}
 
-        <div className="absolute sticker rounded-[14px] text-ink px-3 py-2" style={{ left: pct(1060, W), top: pct(22, H), width: "15%", background: LILAC }}>
+        <div className="absolute sticker rounded-[4px] text-ink px-3 py-2" style={{ left: pct(1060, W), top: pct(22, H), width: "15%", background: LILAC }}>
           <p className="font-display font-extrabold text-[clamp(13px,1.4vw,17px)] leading-tight">{UPDATES.title}</p>
           <p className="text-[clamp(11px,1.1vw,14px)] leading-snug mt-0.5">{UPDATES.body}</p>
         </div>
@@ -218,7 +218,7 @@ export function LoudFlywheel({ growth = true }: { growth?: boolean } = {}) {
           );
         })}
 
-        <div className="absolute sticker-sm rounded-[12px] text-ink px-2 py-1.5" style={{ left: pct(MW - 96, MW), top: pct(M_UPDATE[1] - 18, MH), width: pct(96, MW), background: LILAC }}>
+        <div className="absolute sticker-sm rounded-[4px] text-ink px-2 py-1.5" style={{ left: pct(MW - 96, MW), top: pct(M_UPDATE[1] - 18, MH), width: pct(96, MW), background: LILAC }}>
           <p className="font-display font-extrabold text-[12.5px] leading-tight">{UPDATES.title}</p>
           <p className="text-[11px] leading-snug mt-0.5">{UPDATES.body}</p>
         </div>
@@ -230,7 +230,7 @@ export function LoudFlywheel({ growth = true }: { growth?: boolean } = {}) {
         <li>Website updates every month feed steps 4 to 6. Booked jobs go back to step 1, and it repeats.</li>
       </ol>
 
-      {growth && <figure className="rounded-[20px] border-2 border-border bg-surface p-5 flex flex-col gap-3 m-0 w-full max-w-[620px] mx-auto">
+      {growth && <figure className="rounded-[6px] border-2 border-border bg-surface p-5 flex flex-col gap-3 m-0 w-full max-w-[620px] mx-auto">
         <figcaption className="font-display font-extrabold text-[20px]">Exponential Growth</figcaption>
         <svg viewBox="0 0 360 222" className="w-full h-auto text-[color:var(--text)]" role="img" aria-label="Line graph: social posts, 5-star reviews and website updates grow slowly at first, then sharply, as happy customers add up over time.">
           <defs>

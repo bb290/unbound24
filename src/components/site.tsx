@@ -88,10 +88,10 @@ function ServicesMenu({ active }: { active: boolean }) {
         </svg>
       </button>
       <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition absolute left-1/2 -translate-x-1/2 top-full z-20 pt-3">
-        <ul className="w-72 p-2 rounded-2xl bg-surface sticker">
+        <ul className="w-72 p-2 rounded-[6px] bg-surface sticker">
           {SERVICES.map((service) => (
             <li key={service.href}>
-              <Link href={service.href} className="block px-3 py-2.5 rounded-xl hover:bg-card transition">
+              <Link href={service.href} className="block px-3 py-2.5 rounded-[4px] hover:bg-card transition">
                 <span className="block font-extrabold text-foreground">{service.label}</span>
                 <span className="block text-sm font-semibold text-muted">{service.sub}</span>
               </Link>

@@ -37,7 +37,7 @@ export function SitesBuilt() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="sites-built-title"
-            className="relative mx-auto max-w-[1100px] rounded-[28px] border-2 border-ink bg-[#FFFDF8] text-ink p-5 sm:p-8"
+            className="relative mx-auto max-w-[1100px] rounded-[6px] border-2 border-ink bg-[#FFFDF8] text-ink p-5 sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4">
@@ -46,7 +46,7 @@ export function SitesBuilt() {
             </div>
             <ul className="mt-6 grid gap-6 md:grid-cols-2">
               {SITES_BUILT.map((s) => (
-                <li key={s.slug} className="flex flex-col rounded-[20px] border-2 border-ink overflow-hidden bg-[#FFFDF8]">
+                <li key={s.slug} className="flex flex-col rounded-[6px] border-2 border-ink overflow-hidden bg-[#FFFDF8]">
                   <a href={s.url} target="_blank" rel="noopener noreferrer" className="block border-b-2 border-ink bg-[#f8f0e3]" aria-label={`Open ${s.name} (new tab)`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={`/sites/${s.slug}.jpg`} alt={`${s.name} homepage`} width={1280} height={530} loading="lazy" className="w-full h-auto block" />
@@ -59,7 +59,7 @@ export function SitesBuilt() {
                       <div>
                         <dt className="font-bold">Components:</dt>
                         <dd className="mt-1.5 flex flex-wrap gap-1.5">
-                          {s.components.map((c) => <span key={c} className="rounded-full border border-ink bg-[#f8f0e3] px-2.5 py-0.5 text-[13px] font-bold">{c}</span>)}
+                          {s.components.map((c) => <span key={c} className="rounded-[4px] border border-ink bg-[#f8f0e3] px-2.5 py-0.5 text-[13px] font-bold">{c}</span>)}
                         </dd>
                       </div>
                     </dl>

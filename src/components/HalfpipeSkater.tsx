@@ -192,7 +192,7 @@ export function HalfpipeSkater() {
   }
 
   return (
-    <div className="rounded-[22px] overflow-hidden sticker bg-surface">
+    <div className="rounded-[6px] overflow-hidden sticker bg-surface">
       <canvas
         ref={ref}
         width={W}
