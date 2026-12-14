@@ -78,7 +78,7 @@ export const SITES_BUILT: SiteBuilt[] = [
     url: "https://www.unbound24.com",
     service: "Marketing for local service businesses",
     vibe: "Playful, bold, no fluff",
-    components: ["Free brand guide", "Chaos Spinner", "Value Vending Machine", "Beast Mode timer"],
+    components: ["Free brand guide", "Chaos Spinner", "Beast Mode timer"],
     shots: ["Homepage", "Chaos Spinner", "Local + Loud", "Website Dev", "Custom components", "Resources"],
   },
 ];

@@ -6,7 +6,7 @@ import { H2, Label, Section } from "@/components/ui";
 
 // Unbound24 home. Reordered 2026-12-04 so it reads as one story (Brittany: "make my home page make sense"):
 // hero (who + what) → the problem (Chaos Spinner) → the fix (Local + Loud) → intro video → free brand guide → a break.
-// The Value Vending Machine came off the page the same day (component file kept, unused).
+// The Value Vending Machine came off the page the same day and was deleted 2026-12-14 (Brittany: "Remove vending machine").
 // Rules: no "book a call" buttons ever (sites pre-qualify with an assessment instead); we don't say our
 // slogans, we just do them; we, not I (except B's own words); no em dashes; no invented numbers.
 
