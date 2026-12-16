@@ -55,5 +55,24 @@
     "pill": "Real sites",
     "highlight": "Projects",
     "color": "lilac"
+  },
+  {
+    "file": "guides",
+    "eyebrow": "Guides by Unbound24",
+    "title": "Guides",
+    "sub": "Online marketing for home service businesses",
+    "art": "/brick-stack.webp",
+    "pill": "Free",
+    "color": "cyan"
+  },
+  {
+    "file": "guide-online-marketing",
+    "eyebrow": "Guide",
+    "title": "Online Marketing for Home Service Businesses",
+    "sub": "How customers find you, decide to trust you, and book.",
+    "art": "/habits-phone.webp",
+    "pill": "The complete guide",
+    "highlight": "Home Service",
+    "color": "cyan"
   }
 ]

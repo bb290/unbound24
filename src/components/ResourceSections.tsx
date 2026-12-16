@@ -38,7 +38,7 @@ export function ResourceSections({ sections }: { sections: ResourceSection[] }) 
           <div role="dialog" aria-modal="true" aria-labelledby="res-title" onClick={(e) => e.stopPropagation()} className="sticker rounded-[6px] bg-surface w-full max-w-[440px] p-6 flex flex-col gap-4 motion-safe:animate-[ub-pop_.35s_cubic-bezier(.2,1.6,.4,1)]">
             <div className="flex items-start justify-between gap-4">
               <span className="label text-ink tag">More about it</span>
-              <button type="button" onClick={() => setActive(null)} aria-label="Close" className="w-9 h-9 grid place-items-center rounded-full border-2 border-border text-lg leading-none">&times;</button>
+              <button type="button" onClick={() => setActive(null)} aria-label="Close" className="w-9 h-9 grid place-items-center rounded-[4px] border-2 border-border text-lg leading-none">&times;</button>
             </div>
             <div className="flex flex-col gap-1">
               <h3 id="res-title" className="font-display font-extrabold text-[26px] leading-tight">{active.item.title}</h3>

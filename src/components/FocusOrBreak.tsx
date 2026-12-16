@@ -75,7 +75,7 @@ function Modal({ children, label, onClose, wide, hidden = false }: { children: R
           onClick={(e) => e.stopPropagation()}
           className={`relative w-full ${wide ? "max-w-[960px]" : "max-w-[500px]"} rounded-[6px] bg-background sticker p-5 pt-14 sm:p-8 sm:pt-14 motion-safe:animate-[ub-pop_.35s_cubic-bezier(.2,1.6,.4,1)]`}
         >
-          <button type="button" onClick={onClose} aria-label="Close" className="absolute right-4 top-4 w-9 h-9 grid place-items-center rounded-full border-2 border-border bg-surface text-lg leading-none">&times;</button>
+          <button type="button" onClick={onClose} aria-label="Close" className="absolute right-4 top-4 w-9 h-9 grid place-items-center rounded-[4px] border-2 border-border bg-surface text-lg leading-none">&times;</button>
           {children}
         </div>
       </div>

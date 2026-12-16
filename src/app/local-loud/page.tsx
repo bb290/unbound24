@@ -4,6 +4,8 @@ import { ApplyForm } from "@/components/ApplyForm";
 import { LoudFlywheel } from "@/components/LoudFlywheel";
 import { SiteFooter, SiteNav } from "@/components/site";
 import { Check, Cross, H2, Section } from "@/components/ui";
+import { Video } from "@/components/Video";
+import { VIDEOS } from "@/content/videos";
 
 // Local + Loud, the 12-week intro program (live 2026-12-03). Built from Brittany's finished SEEN offer doc
 // (~/Unbound/SEEN/Offer doc draft – Brittany.md) in her words, written as "I", drafted at /local-loud-draft and approved
@@ -13,7 +15,7 @@ import { Check, Cross, H2, Section } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Local + Loud | Unbound24",
   description:
-    "Local + Loud: a custom online marketing system for home service businesses. Get my entire system, retrofitted to your business. In 12 weeks, you'll have a simple system to consistently book jobs you want, with people you like, at margins you deserve.",
+    "A custom online marketing system for home service businesses. In 12 weeks, you'll have a simple system to consistently book jobs you want, with people you like.",
   alternates: { canonical: "/local-loud" },
   openGraph: { url: "/local-loud", images: [{ url: "/og/local-loud.png?v=4", width: 1200, height: 630, alt: "Local + Loud" }] },
 };
@@ -117,14 +119,7 @@ export default function LocalLoud() {
           <p className="text-[19px] leading-relaxed max-w-[48ch] sm:text-[21px]">In 12 weeks, you&apos;ll have a simple system to consistently book jobs you want, with people you like, at margins you deserve.</p>
           <p className="text-[18px] text-muted max-w-[52ch]">For home service businesses. I help local businesses find the people they can help.</p>
         </div>
-        <div className="sticker rounded-[6px] bg-surface-2 aspect-video w-full max-w-[880px] grid place-items-center">
-          <div className="flex flex-col items-center gap-3 text-center px-6">
-            <span className="grid place-items-center w-16 h-16 rounded-full bg-cyan border-2 border-border text-ink" aria-hidden="true">
-              <svg viewBox="0 0 20 20" className="w-7 h-7 ml-1"><path d="M6 4l10 6-10 6z" fill="currentColor" /></svg>
-            </span>
-            <span className="label text-muted">Video coming soon</span>
-          </div>
-        </div>
+        {VIDEOS.localLoud && <Video id={VIDEOS.localLoud} title="Local + Loud" />}
         <ol className="grid gap-4 w-full max-w-[880px] sm:grid-cols-3 text-left">
           {[
             { k: "Found", v: "People search for you and find you.", fill: "bg-cyan" },

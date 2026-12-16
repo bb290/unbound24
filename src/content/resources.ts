@@ -27,11 +27,11 @@ export const RESOURCE_SECTIONS: ResourceSection[] = [
     key: "books",
     title: "Essential Reading",
     fill: "cyan",
-    // TODO: swap the Amazon search links for Brittany's Amazon Associates links once she has them.
+    // TODO: swap the Amazon search links for Brittany's Amazon Associates links once she has them, and add `affiliate: true`.
     items: [
-      { title: "It's Not Luck", by: "Eliyahu M. Goldratt", short: "Find the one thing holding the business back.", more: "The sequel to The Goal, told as a story. A manager uses the Theory of Constraints to fix sales, pricing and the rest. The lesson: stop fixing everything at once and find the one thing that's actually in the way.", href: "https://www.amazon.com/s?k=It%27s+Not+Luck+Goldratt", linkLabel: "See it on Amazon", affiliate: true },
-      { title: "The Millionaire Fastlane", by: "MJ DeMarco", short: "Build something that doesn't trade every hour for money.", more: "Why a paycheck and slow saving is the long way around, and what to build instead: a business that keeps growing without you there for every hour of it.", href: "https://www.amazon.com/s?k=The+Millionaire+Fastlane+DeMarco", linkLabel: "See it on Amazon", affiliate: true },
-      { title: "The $100M Series", by: "Alex Hormozi", short: "Offers, leads and pricing, in plain language.", more: "$100M Offers, $100M Leads and $100M Money Models. How to make an offer people feel silly saying no to, how to get it in front of more people, and how to price it.", href: "https://www.amazon.com/s?k=Alex+Hormozi+%24100M", linkLabel: "See them on Amazon", affiliate: true },
+      { title: "It's Not Luck", by: "Eliyahu M. Goldratt", short: "Find the one thing holding the business back.", more: "The sequel to The Goal, told as a story. A manager uses the Theory of Constraints to fix sales, pricing and the rest. The lesson: stop fixing everything at once and find the one thing that's actually in the way.", href: "https://www.amazon.com/s?k=It%27s+Not+Luck+Goldratt", linkLabel: "See it on Amazon" },
+      { title: "The Millionaire Fastlane", by: "MJ DeMarco", short: "Build something that doesn't trade every hour for money.", more: "Why a paycheck and slow saving is the long way around, and what to build instead: a business that keeps growing without you there for every hour of it.", href: "https://www.amazon.com/s?k=The+Millionaire+Fastlane+DeMarco", linkLabel: "See it on Amazon" },
+      { title: "The $100M Series", by: "Alex Hormozi", short: "Offers, leads and pricing, in plain language.", more: "$100M Offers, $100M Leads and $100M Money Models. How to make an offer people feel silly saying no to, how to get it in front of more people, and how to price it.", href: "https://www.amazon.com/s?k=Alex+Hormozi+%24100M", linkLabel: "See them on Amazon" },
     ],
   },
   {
@@ -55,10 +55,10 @@ export const RESOURCE_SECTIONS: ResourceSection[] = [
     title: "Services",
     fill: "gray",
     items: [
-      { title: "Housecall Pro", by: "Field service software", short: "Scheduling, invoices and payments in one place.", more: "What we run our own service businesses on. We build marketing into it instead of asking anyone to switch.", href: "https://www.housecallpro.com", linkLabel: "Visit Housecall Pro", affiliate: true },
-      { title: "Wispr Flow", by: "Voice dictation", short: "Talk instead of type, anywhere on your computer.", more: "I talk, it types, and it cleans up the ums. Most of what I write starts here.", href: "https://wisprflow.ai", linkLabel: "Visit Wispr Flow", affiliate: true },
-      // TODO: swap href for Brittany's Paige affiliate link (she has one; 2026-11-14).
-      { title: "Paige", by: "Merchynt", short: "Keeps your Google Business Profile busy for you.", more: "AI that works on your Google profile: posts, photos, review replies and review requests, plus a map of where you rank around town. Good for owners who know the profile matters and never get to it.", href: "https://www.merchynt.com/paige", linkLabel: "Visit Paige", affiliate: true },
+      { title: "Housecall Pro", by: "Field service software", short: "Scheduling, invoices and payments in one place.", more: "What we run our own service businesses on. We build marketing into it instead of asking anyone to switch.", href: "https://www.housecallpro.com", linkLabel: "Visit Housecall Pro" },
+      { title: "Wispr Flow", by: "Voice dictation", short: "Talk instead of type, anywhere on your computer.", more: "I talk, it types, and it cleans up the ums. Most of what I write starts here.", href: "https://wisprflow.ai", linkLabel: "Visit Wispr Flow" },
+      // TODO: swap href for Brittany's Paige affiliate link (she has one; 2026-11-14) and add `affiliate: true`.
+      { title: "Paige", by: "Merchynt", short: "Keeps your Google Business Profile busy for you.", more: "AI that works on your Google profile: posts, photos, review replies and review requests, plus a map of where you rank around town. Good for owners who know the profile matters and never get to it.", href: "https://www.merchynt.com/paige", linkLabel: "Visit Paige" },
     ],
   },
 ];

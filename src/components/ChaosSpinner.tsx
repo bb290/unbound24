@@ -90,7 +90,7 @@ export function ChaosSpinner({ ctaHref }: { ctaHref: string }) {
         <h2 className="font-display font-extrabold text-[38px] leading-none tracking-[-0.02em] sm:text-[56px]">
           {/* Heading changed and subheader removed (Brittany, 2026-12-04). */}
           Is this your{" "}
-          <span className="torn bg-lilac">marketing strategy?</span>
+          <span className="torn bg-lilac pb-[.22em]!">marketing strategy?</span>
         </h2>
       </div>
 

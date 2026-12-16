@@ -42,7 +42,7 @@ export function SitesBuilt() {
           >
             <div className="flex items-center justify-between gap-4">
               <h2 id="sites-built-title" className="font-display font-extrabold text-[30px] sm:text-[40px] leading-tight">Sites I&apos;ve Built</h2>
-              <button ref={closeBtn} type="button" onClick={() => setOpen(false)} aria-label="Close" className="grid place-items-center shrink-0 w-11 h-11 rounded-full border-2 border-ink bg-[#FFFDF8] text-[20px] font-bold">×</button>
+              <button ref={closeBtn} type="button" onClick={() => setOpen(false)} aria-label="Close" className="grid place-items-center shrink-0 w-11 h-11 rounded-[4px] border-2 border-ink bg-[#FFFDF8] text-[20px] font-bold">×</button>
             </div>
             <ul className="mt-6 grid gap-6 md:grid-cols-2">
               {SITES_BUILT.map((s) => (

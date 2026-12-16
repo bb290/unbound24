@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import { ChaosSpinner } from "@/components/ChaosSpinner";
 import { BrandGuideWidget } from "@/components/brand-guide/BrandGuideWidget";
 import { FocusOrBreak } from "@/components/FocusOrBreak";
 import { SiteFooter, SiteNav } from "@/components/site";
+import { Video } from "@/components/Video";
+import { VIDEOS } from "@/content/videos";
 import { H2, Label, Section } from "@/components/ui";
 
 // Unbound24 home. Reordered 2026-12-04 so it reads as one story (Brittany: "make my home page make sense"):
@@ -25,10 +28,31 @@ const SHIFTS = [
   { before: "Decisions made out of desperation", after: "Decisions based on business priorities and customer needs" },
 ];
 
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+// Tells Google who we are. Only facts already on the site.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.unbound24.com/#org",
+      name: "Unbound24",
+      legalName: "Unbound Consulting LLC",
+      url: "https://www.unbound24.com",
+      logo: "https://www.unbound24.com/unbound-logo.png",
+      email: "brittany@unbound24.com",
+      description: "Online marketing and websites for local service businesses.",
+    },
+    { "@type": "WebSite", name: "Unbound24", url: "https://www.unbound24.com", publisher: { "@id": "https://www.unbound24.com/#org" } },
+  ],
+};
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteNav active="/" />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* 1. Hero: who it's for and what we do */}
       <header className="max-w-[1200px] mx-auto px-4 pt-12 pb-16 sm:px-8 sm:pt-20 sm:pb-24 grid gap-14 items-center lg:grid-cols-[1.25fr_1fr]">
@@ -116,20 +140,15 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* 4. Intro video: its own section (Brittany, 2026-11-14). Placeholder: swap for the YouTube embed when it's recorded. */}
-      <Section id="video">
-        <div className="sticker rounded-[6px] bg-surface-2 aspect-video w-full max-w-[960px] mx-auto grid place-items-center">
-          <div className="flex flex-col items-center gap-3 text-center px-6">
-            <span className="grid place-items-center w-16 h-16 rounded-full bg-cyan border-2 border-border text-ink" aria-hidden="true">
-              <svg viewBox="0 0 20 20" className="w-7 h-7 ml-1"><path d="M6 4l10 6-10 6z" fill="currentColor" /></svg>
-            </span>
-            <span className="label text-muted">Intro video coming soon</span>
-          </div>
-        </div>
-      </Section>
+      {/* 4. Intro video (Brittany, 2026-11-14): shows once its YouTube id is in src/content/videos.ts. */}
+      {VIDEOS.home && (
+        <Section id="video">
+          <Video id={VIDEOS.home} title="Hi, this is B." />
+        </Section>
+      )}
 
       {/* 5. The free starting point: the brand guide widget (Brittany, 2026-11-14). The quote beside it came off 2026-12-04. */}
-      <Section id="brand-guide" tinted>
+      <Section id="brand-guide" tinted={!!VIDEOS.home}>
         <div className="max-w-[820px] mx-auto">
           <BrandGuideWidget />
         </div>

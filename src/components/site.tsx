@@ -62,9 +62,13 @@ export function SiteFooter() {
     <footer className="py-10 border-t-2 border-border">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-8 flex flex-col items-center justify-between gap-5 sm:flex-row">
         <Wordmark small />
-        <Link href="/resources" className="text-sm font-bold text-muted hover:text-foreground transition">
-          Resources
-        </Link>
+        <nav aria-label="Footer" className="flex items-center gap-6">
+          {[["Guides", "/guides"], ["Resources", "/resources"], ["Privacy", "/privacy"]].map(([label, href]) => (
+            <Link key={href} href={href} className="py-2 text-sm font-bold text-muted hover:text-foreground transition">
+              {label}
+            </Link>
+          ))}
+        </nav>
         <p className="text-sm text-muted">
           &copy; {new Date().getFullYear()} Unbound Consulting LLC
         </p>

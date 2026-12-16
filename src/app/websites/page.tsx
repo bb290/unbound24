@@ -72,14 +72,14 @@ export default function Websites() {
       {/* The website and its price */}
       <Section id="branded" tinted>
         <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr] items-start">
-          <div className="rounded-[20px] bg-surface border-2 border-border p-6 sm:p-8 flex flex-col gap-6">
+          <div className="rounded-[6px] bg-surface border-2 border-border p-6 sm:p-8 flex flex-col gap-6">
             <div className="flex flex-col gap-3 items-center text-center">
               <H2>It&apos;s a Vibe</H2>
               <p className="text-lg leading-relaxed text-muted max-w-[52ch]">6 page website built to book.<br />Your colors, voice, &amp; visuals.</p>
             </div>
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3" aria-label="Pages included">
               {PAGES.map((p) => (
-                <li key={p} className="rounded-2xl border-2 border-border bg-background px-4 py-3 font-display font-bold text-[20px] text-center">{p}</li>
+                <li key={p} className="rounded-[6px] border-2 border-border bg-background px-4 py-3 font-display font-bold text-[20px] text-center">{p}</li>
               ))}
             </ul>
             <CheckList
@@ -95,8 +95,8 @@ export default function Websites() {
             <SitesBuilt />
           </div>
 
-          <div className="sticker rounded-[28px] bg-teal text-ink p-7 sm:p-8 flex flex-col items-center text-center gap-5 lg:rotate-1">
-            <span className="label">Flat Fee</span>
+          <div className="sticker rounded-[6px] bg-teal text-ink p-7 sm:p-8 flex flex-col items-center text-center gap-5">
+            <span className="label tag">Flat Fee</span>
             <p className="font-display font-extrabold text-[64px] leading-none tracking-[-0.02em]">$1,000</p>
             <StartGuideLink className="btn btn-cta">See a free mock up first</StartGuideLink>
           </div>
@@ -126,14 +126,14 @@ export default function Websites() {
         </div>
         {/* Box + price card side by side, like "It's a Vibe" + Flat Fee above; samples below in 2 columns (Brittany, 2026-11-18). */}
         <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr] items-start">
-          <div className="rounded-[20px] bg-surface border-2 border-border p-6 sm:p-8 flex flex-col gap-6">
+          <div className="rounded-[6px] bg-surface border-2 border-border p-6 sm:p-8 flex flex-col gap-6">
             <div className="flex flex-col gap-3 items-center text-center">
               <H2>Custom Components</H2>
               <p className="text-lg leading-relaxed text-muted max-w-[52ch]">Add now or later (or never).</p>
             </div>
             {COMPONENT_TYPES.map((c) => (
-              <div key={c.title} className="rounded-2xl border-2 border-border bg-background p-4 sm:p-5 flex flex-col gap-3">
-                <h3 className={`self-start rounded-full border-2 border-ink ${c.fill} text-ink px-4 py-1 font-display font-extrabold text-[22px] leading-tight`}>{c.title}</h3>
+              <div key={c.title} className="rounded-[6px] border-2 border-border bg-background p-4 sm:p-5 flex flex-col gap-3">
+                <h3 className={`self-start rounded-[4px] border-2 border-ink ${c.fill} text-ink px-4 py-1 font-display font-extrabold text-[22px] leading-tight`}>{c.title}</h3>
                 <p className="leading-relaxed text-[17px]">{c.body}</p>
                 <ul className="grid gap-2.5 sm:grid-cols-2">
                   {c.examples.map((e) => (
@@ -150,8 +150,8 @@ export default function Websites() {
           {/* Price card, then the website check sample under it (Brittany, 2026-11-18). */}
           <div className="flex flex-col gap-10">
             {/* Price card matches the Flat Fee one: label, price, button (Brittany, 2026-11-17). */}
-            <div className="sticker rounded-[28px] bg-lilac text-ink p-7 sm:p-8 flex flex-col items-center text-center gap-5 lg:-rotate-1">
-              <span className="label">Add Ons</span>
+            <div className="sticker rounded-[6px] bg-lilac text-ink p-7 sm:p-8 flex flex-col items-center text-center gap-5">
+              <span className="label tag">Add Ons</span>
               <p className="font-display font-extrabold text-[64px] leading-none tracking-[-0.02em]">
                 $250<span className="text-[22px] font-bold tracking-normal"> each</span>
               </p>
@@ -172,8 +172,8 @@ export default function Websites() {
 
       {/* The one ask: the free mock up. The last chance to convert, so it moves gently (Brittany, 2026-11-17). */}
       <Section>
-        <div className="float-gentle sticker rounded-[28px] bg-lilac text-ink p-7 sm:p-12 flex flex-col gap-5 items-center text-center">
-          <span className="label">Risk Free</span>
+        <div className="float-gentle sticker rounded-[6px] bg-lilac text-ink p-7 sm:p-12 flex flex-col gap-5 items-center text-center">
+          <span className="label tag">Risk Free</span>
           <h2 className="font-display font-extrabold whitespace-nowrap text-[clamp(24px,7vw,64px)] leading-[1.02] tracking-[-0.01em]">Try Before You Buy</h2>
           <p className="text-[20px] font-bold">What are you waiting for?</p>
           <StartGuideLink className="btn btn-cta">Get Free Mock Up</StartGuideLink>

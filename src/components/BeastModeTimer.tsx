@@ -187,7 +187,7 @@ export function BeastModeTimer() {
         ) : (
           <div className="flex flex-col gap-5">
             <div className="flex items-center justify-between gap-3">
-              <span className={`label rounded-full px-3 py-[7px] text-ink ${isOn ? "bg-teal" : "bg-lilac"}`} aria-live="polite">
+              <span className={`label rounded-[4px] px-3 py-[7px] text-ink ${isOn ? "bg-teal" : "bg-lilac"}`} aria-live="polite">
                 {isOn ? `Beast mode · ${phase!.n} of ${sessions}` : "Break"}
               </span>
               <button type="button" onClick={() => setSound(!sound)} aria-pressed={sound} className="text-sm font-bold text-muted hover:text-foreground transition">
