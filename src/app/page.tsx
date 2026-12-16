@@ -15,12 +15,6 @@ import { H2, Label, Section } from "@/components/ui";
 
 const MARQUEE = ["A website that books jobs", "Show up every week", "Reviews on repeat", "Keep local businesses local", "Done for you"];
 
-const FQB = [
-  ["Found.", "People search for you and find you."],
-  ["Qualified.", "Quizzes, instant estimates and tools sort the right customers in."],
-  ["Booked.", "They read your reviews and book online."],
-];
-
 // Same before → after lines as /local-loud (from her offer doc).
 const SHIFTS = [
   { before: "\"Did I post? What should I post?\"", after: "Posts scheduled 4-8 weeks in advance" },
@@ -55,36 +49,16 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* 1. Hero: who it's for and what we do */}
-      <header className="max-w-[1200px] mx-auto px-4 pt-12 pb-16 sm:px-8 sm:pt-20 sm:pb-24 grid gap-14 items-center lg:grid-cols-[1.25fr_1fr]">
-        <div className="flex flex-col gap-6 min-w-0">
-          <Label>Stop Chasing Business</Label>
-          {/* Eyebrow, headline and the line under it are Brittany's words (2026-12-04/05, headline and button 2026-12-16); no highlight on the headline. */}
-          <h1 className="font-display font-extrabold text-[44px] leading-[0.95] tracking-[-0.02em] sm:text-[72px] max-w-[15ch]">
-            Marketing for Local Service Businesses
-          </h1>
-          <p className="text-[22px] leading-snug max-w-[44ch] sm:text-[28px] text-pretty">
-            We help customers find the trustworthy, hard working, local service business they want &amp; need.
-          </p>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <a href="/local-loud" className="btn btn-cta">Learn More</a>
-          </div>
-        </div>
-
-        {/* Found / Qualified / Booked: one panel on torn cyan paper (design C, Brittany 2026-12-06). */}
-        <div className="relative max-w-[460px] w-full mx-auto lg:mx-0 lg:justify-self-end p-5 sm:p-7">
-          <span aria-hidden="true" className="torn-paper absolute inset-0 bg-cyan" />
-          <ol className="relative bg-surface border-2 border-border rounded-[6px]">
-            {FQB.map(([t, b], i) => (
-              <li key={t} className="grid grid-cols-[auto_1fr] gap-4 p-5 sm:px-6 border-b-2 border-border last:border-b-0">
-                <span className="label self-start border-[1.5px] border-border rounded-[3px] px-1.5 py-0.5 mt-1.5">0{i + 1}</span>
-                <div>
-                  <p className="font-display font-extrabold text-[28px] leading-none">{t}</p>
-                  <p className="mt-2 text-[16px] font-medium">{b}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+      <header className="max-w-[1200px] mx-auto px-4 pt-16 pb-16 sm:px-8 sm:pt-28 sm:pb-28 flex flex-col items-center text-center gap-6">
+        <span className="label tag">Stop Chasing Business</span>
+        {/* Brittany's words (2026-12-16): centered, text only, written as "I". The Found / Qualified / Booked panel came off; it's still on /local-loud. */}
+        <h1 className="font-display font-extrabold text-[44px] leading-[0.95] tracking-[-0.02em] sm:text-[72px] max-w-[15ch] text-balance">
+          Marketing for Local Service Businesses
+        </h1>
+        <p className="text-[22px] leading-snug max-w-[40ch] sm:text-[28px] text-balance">
+          I help customers find the trustworthy, hard working, local service business they want &amp; need.
+        </p>
+        <a href="/local-loud" className="btn btn-cta mt-2">Learn More</a>
       </header>
 
       {/* Marquee */}
