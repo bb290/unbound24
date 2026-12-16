@@ -1,6 +1,5 @@
-// Paste a YouTube id here (the part after "watch?v=") and the video shows on that page. Empty = no video section at all
-// (2026-12-16: the "coming soon" boxes came off until the videos are recorded).
+// Paste a YouTube id here (the part after "watch?v=") and the video shows. Empty = no video at all
+// (2026-12-16: the "coming soon" boxes came off until the video is recorded).
 export const VIDEOS = {
-  home: "", // home page, between Local + Loud and the free brand guide
-  localLoud: "", // top of /local-loud
+  home: "", // home page, in the Local + Loud section
 };

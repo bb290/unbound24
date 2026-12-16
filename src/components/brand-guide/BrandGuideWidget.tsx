@@ -238,7 +238,7 @@ export function BrandGuideWidget({ variant = "home", introless = false }: { vari
                   <span className="label">Next step</span>
                   <p className="font-display font-extrabold text-[24px] leading-tight">Local + Loud: a custom online marketing system</p>
                   <p className="text-[17px] leading-relaxed">Basically, we&apos;re going to build your system together.</p>
-                  <a href="/local-loud#apply" className="btn btn-cta self-start">Apply</a>
+                  <a href="/#apply" className="btn btn-cta self-start">Apply</a>
                 </div>
               ) : (
                 status?.leads && <MockUp business={business} guide={guide} found={typeof answers.found === "string" ? answers.found : ""} cta />

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { BrandGuideWidget } from "@/components/brand-guide/BrandGuideWidget";
 import { StartGuideLink } from "@/components/brand-guide/StartGuideLink";
+import { SampleDeck } from "@/components/SampleDeck";
 import { SiteFooter, SiteNav } from "@/components/site";
 import { SitesBuilt } from "@/components/SitesBuilt";
 import { Check, CheckList, Cross, H2, Section } from "@/components/ui";
-import { BeforeAfterDemo, FreeDownloadDemo, ReviewCarouselDemo, RoofEstimateDemo, WebsiteCheckDemo } from "@/components/website-demos";
 
 // Website Dev (Brittany, 2026-11-17): the second service under Services, next to Local + Loud.
 // The page's ONLY goal is the website mock-up lead (brand guide -> Submit for Mock Up): every call to action starts the
@@ -53,7 +53,7 @@ const COMPONENT_TYPES = [
 export default function Websites() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SiteNav active="/websites" />
+      <SiteNav />
 
       {/* Hero */}
       <header className="max-w-[1200px] mx-auto px-4 pt-12 pb-16 sm:px-8 sm:pt-20 sm:pb-20 flex flex-col gap-7">
@@ -124,7 +124,7 @@ export default function Websites() {
             <li className="flex items-center gap-2.5"><Check className="w-6 h-6" />Sorts the tire kickers</li>
           </ul>
         </div>
-        {/* Box + price card side by side, like "It's a Vibe" + Flat Fee above; samples below in 2 columns (Brittany, 2026-11-18). */}
+        {/* Box + price card side by side, like "It's a Vibe" + Flat Fee above; the samples are a click-through deck below. */}
         <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr] items-start">
           <div className="rounded-[6px] bg-surface border-2 border-border p-6 sm:p-8 flex flex-col gap-6">
             <div className="flex flex-col gap-3 items-center text-center">
@@ -147,27 +147,18 @@ export default function Websites() {
             ))}
           </div>
 
-          {/* Price card, then the website check sample under it (Brittany, 2026-11-18). */}
-          <div className="flex flex-col gap-10">
             {/* Price card matches the Flat Fee one: label, price, button (Brittany, 2026-11-17). */}
-            <div className="sticker rounded-[6px] bg-lilac text-ink p-7 sm:p-8 flex flex-col items-center text-center gap-5">
+            <div className="sticker rounded-[6px] bg-lilac text-ink p-7 sm:p-8 flex flex-col items-center text-center gap-5 lg:sticky lg:top-24">
               <span className="label tag">Add Ons</span>
               <p className="font-display font-extrabold text-[64px] leading-none tracking-[-0.02em]">
                 $250<span className="text-[22px] font-bold tracking-normal"> each</span>
               </p>
               <StartGuideLink className="btn btn-cta">See a free mock up first</StartGuideLink>
             </div>
-            <WebsiteCheckDemo />
-          </div>
         </div>
 
-        {/* Samples, 2 columns */}
-        <div className="mt-14 columns-1 gap-6 lg:columns-2 [&>*]:mb-8 [&>*]:break-inside-avoid">
-          <RoofEstimateDemo />
-          <ReviewCarouselDemo />
-          <BeforeAfterDemo />
-          <FreeDownloadDemo />
-        </div>
+        {/* Samples, one at a time (Brittany, 2026-12-16) */}
+        <div className="mt-14"><SampleDeck /></div>
       </Section>
 
       {/* The one ask: the free mock up. The last chance to convert, so it moves gently (Brittany, 2026-11-17). */}

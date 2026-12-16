@@ -92,7 +92,7 @@ const jsonLd = {
 export default function Post() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SiteNav active="/guides" />
+      <SiteNav />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <article className="max-w-[1200px] mx-auto px-4 sm:px-8 pt-12 pb-24 sm:pt-20">
@@ -211,7 +211,7 @@ export default function Post() {
             </P>
             <Callout label="Free">
               <P>
-                Not sure what your brand is yet? Our <A href="/#brand-guide">free brand guide</A> asks a few questions about your business
+                Not sure what your brand is yet? Our <A href="/websites#brand-guide">free brand guide</A> asks a few questions about your business
                 (about 5 minutes, no email required) and writes your values, voice and look down for you.
               </P>
             </Callout>
@@ -323,8 +323,8 @@ export default function Post() {
                 consistently book jobs you want, with people you like, at margins you deserve.
               </p>
               <div className="flex flex-wrap gap-3 pt-1">
-                <a href="/local-loud" className="btn btn-cta">See Local + Loud</a>
-                <a href="/#brand-guide" className="btn btn-secondary">Free brand guide</a>
+                <a href="/#local-loud" className="btn btn-cta">See Local + Loud</a>
+                <a href="/websites#brand-guide" className="btn btn-secondary">Free brand guide</a>
               </div>
             </section>
           </div>

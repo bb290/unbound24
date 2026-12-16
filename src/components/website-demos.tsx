@@ -5,13 +5,8 @@ import { START_EVENT } from "./brand-guide/BrandGuideWidget";
 
 // Each demo has its label centered above the box (Brittany, 2026-11-17).
 // label is optional: the website check has none (Brittany, 2026-11-18).
-function Framed({ label, children }: { label?: string; children: React.ReactNode }) {
-  return (
-    <div className="flex flex-col items-center gap-3 w-full min-w-0">
-      {label ? <span className="label tag">{label}</span> : null}
-      <div className="w-full">{children}</div>
-    </div>
-  );
+function Framed({ children }: { children: React.ReactNode }) {
+  return <div className="w-full min-w-0">{children}</div>;
 }
 
 // Live examples for the Website Dev add-ons (Brittany, 2026-11-17: "show examples"). Made-up numbers, clearly
@@ -117,7 +112,7 @@ export function RoofEstimateDemo() {
   }
 
   return (
-    <Framed label="Example: a roofer">
+    <Framed>
     <div className="rounded-[6px] border-2 border-ink bg-[#FFFDF8] text-ink p-5 sm:p-6 flex flex-col gap-5">
       <div className="text-center">
         <p className="font-display font-extrabold text-[26px] leading-tight">Instant roof estimate</p>
@@ -242,7 +237,7 @@ export function WebsiteCheckDemo() {
 export function BeforeAfterDemo() {
   const [pos, setPos] = useState(50);
   return (
-    <Framed label="Razzle Dazzle Sample">
+    <Framed>
     <div className="rounded-[6px] border-2 border-ink bg-[#FFFDF8] text-ink p-5 sm:p-6 flex flex-col gap-4">
       <div className="text-center">
         <p className="font-display font-extrabold text-[26px] leading-tight">Before/after slider</p>
@@ -312,7 +307,7 @@ export function ReviewCarouselDemo() {
   const go = (n: number) => setI((n + REVIEWS.length) % REVIEWS.length);
   const r = REVIEWS[i];
   return (
-    <Framed label="Review Carousel Sample">
+    <Framed>
     <div
       className="rounded-[6px] border-2 border-ink bg-[#FFFDF8] text-ink p-5 sm:p-6 flex flex-col gap-5"
       onMouseEnter={() => (paused.current = true)}
@@ -348,7 +343,7 @@ export function ReviewCarouselDemo() {
 export function FreeDownloadDemo() {
   const [done, setDone] = useState(false);
   return (
-    <Framed label="Free Download Sample">
+    <Framed>
     <form
       onSubmit={(e) => { e.preventDefault(); setDone(true); }}
       className="rounded-[6px] border-2 border-ink bg-[#FFFDF8] text-ink p-5 sm:p-6 flex flex-col items-center text-center gap-4"

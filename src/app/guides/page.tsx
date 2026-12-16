@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function Guides() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SiteNav active="/guides" />
+      <SiteNav />
       <main className="max-w-[1200px] mx-auto px-4 sm:px-8 pt-12 pb-24 sm:pt-20">
         <span className="label tag">Guides</span>
         <h1 className="mt-5 font-display font-extrabold text-[40px] leading-[1] tracking-[-0.02em] sm:text-[64px]">Guides</h1>

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function Projects() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SiteNav active="/projects" />
+      <SiteNav />
 
       <header className="max-w-[1200px] mx-auto px-4 pt-12 pb-10 sm:px-8 sm:pt-20 sm:pb-12 flex flex-col gap-6">
         {/* Heading "Current & Past Projects" (Brittany, 2026-11-23; was "Sites I've built."). */}

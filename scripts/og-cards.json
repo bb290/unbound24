@@ -1,13 +1,13 @@
 [
   {
     "file": "home",
-    "eyebrow": "Unbound24",
-    "title": "Doing 10 things at 50% is still an F.",
-    "sub": "Marketing for local service businesses",
-    "art": "/hero-juggling.webp",
-    "pill": "Free brand guide",
-    "highlight": "still an F.",
-    "color": "lilac"
+    "eyebrow": "Stop chasing business",
+    "title": "Marketing for Local Service Businesses",
+    "sub": "Get my entire system, retrofitted to your business.",
+    "art": "/habits-phone.webp",
+    "pill": "Local + Loud",
+    "highlight": "Service Businesses",
+    "color": "cyan"
   },
   {
     "file": "kewl",
@@ -16,16 +16,6 @@
     "sub": "Branded social posts from your job photos",
     "art": "/habits-phone.webp",
     "pill": "Free mock up"
-  },
-  {
-    "file": "local-loud",
-    "eyebrow": "Local + Loud",
-    "title": "Get my entire system, retrofitted to your business.",
-    "sub": "Found. Qualified. Booked.",
-    "art": "/habits-phone.webp",
-    "pill": "Custom Online Marketing System",
-    "highlight": "retrofitted to your business.",
-    "color": "cyan"
   },
   {
     "file": "resources",

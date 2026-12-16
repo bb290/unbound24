@@ -16,7 +16,7 @@ const MAIL = <A href="mailto:brittany@unbound24.com">brittany@unbound24.com</A>;
 export default function Privacy() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SiteNav active="/privacy" />
+      <SiteNav />
       <main className="max-w-[1200px] mx-auto px-4 sm:px-8 pt-12 pb-24 sm:pt-20">
         <div className="max-w-[720px]">
           <h1 className="font-display font-extrabold text-[40px] leading-[1] tracking-[-0.02em] sm:text-[64px]">Privacy</h1>
@@ -31,7 +31,7 @@ export default function Privacy() {
           <UL
             items={[
               "Mock up: your name, email, brand guide, how you found us, and any photos you add.",
-              "Local + Loud application: your name, business, contact details and answers.",
+              "Initial Intake Form: your name, business, contact details and answers.",
             ]}
           />
           <P>It&apos;s kept in our customer list in Notion. If you send photos, we use them in your mock up.</P>

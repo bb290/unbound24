@@ -43,7 +43,7 @@ export function ApplyForm() {
     return (
       <div className="sticker rounded-[6px] bg-teal text-ink p-7 sm:p-10 flex flex-col gap-3 text-center items-center" role="status">
         <p className="font-display font-extrabold text-[32px] leading-tight">Got it!</p>
-        <p className="text-[18px] leading-relaxed max-w-[44ch]">I&apos;ll review your application within 48 hours and reach out. If you qualify, I&apos;ll send you a link to schedule a call. If not, I&apos;ll let you know.</p>
+        <p className="text-[18px] leading-relaxed max-w-[44ch]">I&apos;ll review &amp; respond within 48 hours.</p>
       </div>
     );
   }
@@ -79,8 +79,8 @@ export function ApplyForm() {
         <input type="text" name="company_url" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" value={v.company_url ?? ""} onChange={set("company_url")} />
       </div>
       {state === "error" && <p className="font-bold text-[16px]" role="alert">{error}</p>}
-      <button type="submit" disabled={state === "sending"} className="btn btn-cta self-center disabled:opacity-60">{state === "sending" ? "Sending..." : "Apply"}</button>
-      <p className="text-[15px] text-muted text-center">I&apos;ll review it within 48 hours and reach out.</p>
+      <button type="submit" disabled={state === "sending"} className="btn btn-cta self-center disabled:opacity-60">{state === "sending" ? "Sending..." : "Submit"}</button>
+      <p className="text-[15px] text-muted text-center">I&apos;ll review &amp; respond within 48 hours.</p>
     </form>
   );
 }

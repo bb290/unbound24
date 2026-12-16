@@ -195,17 +195,44 @@ body {
 .btn-cta:active { transform: translate(3px, 3px); box-shadow: none; }
 
 /* Local + Loud flywheel (2026-11-17). */
-@keyframes ub-flywheel-spin { to { transform: rotate(360deg); } }
 @keyframes ub-fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .ub-fade-in { animation: ub-fade-in 450ms ease both; }
 @media (prefers-reduced-motion: reduce) { .ub-fade-in { animation: none; } }
-
-/* Growth chart lines on /local-loud (validated with the dataviz checker, 2026-11-17: light vs #FFFBF4, dark vs #1B1C23). */
-:root { --line-1: #0B9CB0; --line-2: #CC6A1F; --line-3: #6D5BD0; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --line-1: #14A3B8; --line-2: #D7782F; --line-3: #8A7CE8; } }
-:root[data-theme="dark"] { --line-1: #14A3B8; --line-2: #D7782F; --line-3: #8A7CE8; }
 
 /* Flywheel step pop-up: appears as the dot reaches the step (2026-11-17). */
 @keyframes ub-pop-in { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
 .ub-pop-in { animation: ub-pop-in 380ms cubic-bezier(.2,1.4,.4,1) both; transform-origin: center; }
 @media (prefers-reduced-motion: reduce) { .ub-pop-in { animation: none; } }
+
+/* Local + Loud title sequence (src/components/LoudIntro.tsx, 2026-12-16). Only runs when motion is OK. */
+@keyframes li-flood { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(120% at 50% 50%); } }
+@keyframes li-out { to { opacity: 0; transform: translateY(-18px) scale(.97); } }
+@keyframes li-slam { 0% { opacity: 0; transform: scale(1.9); } 60% { opacity: 1; transform: scale(.94); } 100% { opacity: 1; transform: none; } }
+@keyframes li-loud { 0% { opacity: 0; transform: scale(.2); } 35% { opacity: 1; transform: scale(1.35) rotate(-5deg); } 50% { transform: scale(1.2) rotate(4deg); } 65% { transform: scale(1.14) rotate(-3deg); } 80% { transform: scale(1.05) rotate(2deg); } 100% { opacity: 1; transform: none; } }
+@keyframes li-wave { from { opacity: .9; transform: translate(-50%, -50%) scale(.3); } to { opacity: 0; transform: translate(-50%, -50%) scale(3.4); } }
+@keyframes li-dot { from { opacity: 0; transform: translateY(-.5em); } to { opacity: 1; transform: none; } }
+@keyframes li-pop { 0% { opacity: 0; transform: translateY(26px) scale(.9); } 65% { opacity: 1; transform: translateY(-5px) scale(1.03); } 100% { opacity: 1; transform: none; } }
+@keyframes li-wiggle { 0%, 100% { transform: none; } 20% { transform: rotate(-3deg) scale(1.05); } 40% { transform: rotate(3deg) scale(1.05); } 60% { transform: rotate(-2deg); } 80% { transform: rotate(1deg); } }
+@keyframes li-bit { 0% { opacity: 1; transform: translate(-50%, -50%) scale(.3); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r)); } }
+.li-flood { position: absolute; inset: 0; animation: li-flood 520ms cubic-bezier(.6,0,.2,1) both; }
+.li-scene { isolation: isolate; animation: li-out 250ms ease-in var(--out) forwards; }
+.li-word { display: inline-block; animation: li-slam 360ms cubic-bezier(.2,.8,.2,1) both; }
+.li-loud { display: inline-block; position: relative; animation: li-loud 620ms cubic-bezier(.2,.8,.2,1) 620ms both; }
+.li-waves { position: absolute; inset: 0; z-index: -1; }
+.li-waves i { position: absolute; left: 50%; top: 50%; width: 1.9em; height: 1.9em; border: 5px solid #FFFDF8; border-radius: 50%; opacity: 0; animation: li-wave 1000ms ease-out 760ms; }
+.li-waves i:nth-child(2) { animation-delay: 920ms; }
+.li-waves i:nth-child(3) { animation-delay: 1080ms; }
+.li-dot { display: inline-block; animation: li-dot 220ms ease-out both; }
+.li-pop { animation: li-pop 480ms cubic-bezier(.2,.8,.2,1) both; }
+.li-wiggle { animation: li-wiggle 650ms ease-in-out 1500ms 2; }
+.li-bit { position: absolute; left: 50%; top: 50%; opacity: 0; clip-path: polygon(0 12%, 40% 0, 100% 8%, 88% 55%, 100% 100%, 45% 90%, 0 100%, 12% 50%); animation: li-bit 1500ms cubic-bezier(.15,.7,.3,1); }
+@media (prefers-reduced-motion: reduce) { .li-flood, .li-scene, .li-word, .li-loud, .li-waves i, .li-dot, .li-pop, .li-wiggle, .li-bit { animation: none; } }
+
+/* "Results ARE Typical" slides (src/components/ResultsSlides.tsx, 2026-12-16): the arrow on the next button nudges. */
+.rs-row { scrollbar-width: none; }
+.rs-row::-webkit-scrollbar { display: none; }
+@keyframes rs-nudge { 0%, 60%, 100% { transform: none; } 75% { transform: translateX(6px); } 88% { transform: translateX(-2px); } }
+@keyframes rs-nudge-down { 0%, 60%, 100% { transform: none; } 75% { transform: translateY(6px); } 88% { transform: translateY(-2px); } }
+.rs-nudge { animation: rs-nudge 1800ms ease-in-out infinite; }
+.rs-nudge-down { animation: rs-nudge-down 1800ms ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .rs-nudge, .rs-nudge-down { animation: none; } }
