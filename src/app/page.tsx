@@ -58,16 +58,15 @@ export default function Home() {
       <header className="max-w-[1200px] mx-auto px-4 pt-12 pb-16 sm:px-8 sm:pt-20 sm:pb-24 grid gap-14 items-center lg:grid-cols-[1.25fr_1fr]">
         <div className="flex flex-col gap-6 min-w-0">
           <Label>Stop Chasing Business</Label>
-          {/* Eyebrow, headline and the line under it are Brittany's words (2026-12-04/05); no highlight on the headline. */}
+          {/* Eyebrow, headline and the line under it are Brittany's words (2026-12-04/05, headline and button 2026-12-16); no highlight on the headline. */}
           <h1 className="font-display font-extrabold text-[44px] leading-[0.95] tracking-[-0.02em] sm:text-[72px] max-w-[15ch]">
-            Online Marketing + Websites
+            Marketing for Local Service Businesses
           </h1>
           <p className="text-[22px] leading-snug max-w-[44ch] sm:text-[28px] text-pretty">
             We help customers find the trustworthy, hard working, local service business they want &amp; need.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
-            <a href="/local-loud" className="btn btn-cta">See Local + Loud</a>
-            <a href="#brand-guide" className="btn btn-secondary">Free brand guide</a>
+            <a href="/local-loud" className="btn btn-cta">Learn More</a>
           </div>
         </div>
 
