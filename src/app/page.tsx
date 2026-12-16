@@ -66,7 +66,7 @@ export default function Home() {
           Marketing for Local Service Businesses
         </h1>
         <p className="text-[22px] leading-snug max-w-[40ch] sm:text-[28px] text-balance">
-          I help customers find the trustworthy, hard working, local service business they want &amp; need.
+          I help customers find trustworthy, hard working, local service businesses.
         </p>
         <a href="#local-loud" className="btn btn-cta mt-2">Learn More</a>
       </header>
